@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem{openproblem}{Open problem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\sa}{\mathrm{sa}}
+\setlength{\parskip}{0.4em}
+\setlength{\emergencystretch}{4em}
+
+\title{How the Possibility of a Regime Switch Moves Today's No-Trade Band\\
+\large A small-cost expansion for long-run basket/cash allocation}
+\author{Archit Mishra\\{\small Mahindra University}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How does the possibility of a regime switch change today's optimal trading boundaries? The model describes a long-run CRRA investor who allocates wealth between a risky basket and cash under proportional transaction costs, with an observable two-state Markov regime. The comparison pairs the no-trade band of each regime with the band of the same regime operating alone at the same per-side fee and reference price. For fixed, distinct interior Merton targets and sufficiently small symmetric fees, the band centre moves toward the other regime's target by $K_i\lambda+o(\lambda)$ and the half-width increases by $\tfrac25|K_i|\lambda+o(\lambda)$. The coefficient $K_i$ is the signed, value-adjusted switching intensity divided by risk aversion times the local return variance. The analysis constructs the bands by an implicit-function argument, proves that reflection within each band, with immediate adjustment at regime switches, attains the optimal long-run equivalent safe rate, and obtains both coefficients by subtracting the endpoint conditions of the coupled and standalone problems. A grid method and an independent free-boundary collocation calculation, down to fees of $10^{-8}$, agree with the predicted coefficients. A separate calibration to an NSE basket illustrates the observable-state model but lies outside the hypotheses of the theorem. The paper makes no claim of priority for the coefficients.
+\end{abstract}
+
+\noindent\textbf{Keywords:} transaction costs; regime switching; no-trade region; long-run growth; small-cost asymptotics.
+
+\section{Introduction}
+
+\subsection{The question}
+How does the possibility that market conditions will change alter where an investor should trade today? Consider two investors facing the same current return distribution. One expects these opportunities to persist; the other faces a possible switch to a state with a different desirable allocation. A sale that looks attractive to the first investor may have to be reversed by the second. The comparison isolates this effect in a model in which it can be computed exactly to first order.
+
+\subsection{The comparison used throughout}
+\label{sec:comparison}
+Throughout the paper every regime is compared with \emph{that same regime operating alone}. For regime $i$ let $[L_i,U_i]$ be the no-trade band of the coupled two-state problem, and let $[L_i^{\sa},U_i^{\sa}]$ be the band of the \emph{standalone} problem in which regime $i$ never ends (the generator is zero), with the same current return coefficients, the same per-side proportional fee $\lambda$, and the same reference price for measuring portfolio weights. The effect of the possible switch is the difference of the two centres, $\Delta m_i$, and of the two half-widths, $\Delta\delta_i$. This subtracts two buy boundaries and two sell boundaries and yields a correction to the centre and a correction to the half-width of the inaction interval.
+
+\subsection{Result}
+Theorem~\ref{th:shift} gives the answer for the optimal bands at sufficiently small fees: with $x_i^*$ the frictionless (Merton) target of regime $i$, $A_i=\gamma\sigma_i^2$ and $\epsilon_{ij}=\operatorname{sgn}(x_j^*-x_i^*)$,
+\[
+\Delta m_i=K_i\lambda+o(\lambda),\quad K_i=\frac{\epsilon_{ij}\Gamma^0_{ij}}{\gamma\sigma_i^2},\qquad
+\Delta\delta_i=\tfrac25|K_i|\lambda+o(\lambda).
+\]
+Here $\Gamma^0_{ij}$ is the physical switching intensity multiplied by the ratio of the frictionless values of the two regimes. The centre displacement has the sign of the change in the frictionless target, so both boundaries move toward the other target, with different magnitudes (the ratio of the lower to the upper shift tends to $3/7$ for an upward shift). The ordinary half-width has order $\lambda^{1/3}$; the difference between coupled and standalone half-widths has order $\lambda$. The expansion requires a fixed target separation and permits different volatilities and transition intensities.
+
+\subsection{Contributions and scope}
+The paper (i) constructs the small-cost two-regime band solution by an implicit-function argument and shows that it satisfies the global variational inequality (Section~\ref{sec:branch}); (ii) proves that reflection in the bands attains the optimal long-run equivalent safe rate (Theorem~\ref{th:verify}); (iii) derives the first correction by subtracting endpoint conditions (Section~\ref{sec:correction}); and (iv) tests the coefficients numerically by two independent methods (Section~\ref{sec:numerics}). Global uniqueness, uniform remainder bounds and hidden regimes remain open. A calibration to an NSE basket (Section~\ref{sec:nse}) is kept separate from the numerical tests of the theorem and is an illustration only. The paper makes no claim of bibliographic priority for the coefficients.
+
+\subsection{Relation to earlier work}
+Classical portfolio problems with proportional costs and no-trade regions include Davis and Norman \cite{DN}, Dumas and Luciano \cite{DL}, Shreve and Soner \cite{SS}, and the finite-horizon analysis by Liu and Loewenstein \cite{LL}. Jane\v{c}ek and Shreve \cite{JS} develop single-regime small-cost asymptotics. Gerhold et al.~\cite[Theorem~2.2 and Section~3.1]{GGMS} analyze long-run growth and show how the price used to report a boundary affects apparent symmetry; Appendix~\ref{app:requote} keeps the physical execution prices fixed and uses the corresponding change of coordinates as a consistency test.
+
+Jang et al.~\cite{Jang} characterize trading by coupled free-boundary equations and find that regime changes can give transaction costs a first-order effect on liquidity premia. Liu and Loewenstein \cite{Crash} characterize trading with crash-correlated illiquidity. R.~Liu \cite{RLiu} studies a regime-switching investment and consumption problem; Cai, Chen and Dai \cite{CCD} study taxation and recursive utility under switching. The estimand is a boundary displacement in a long-run, continuous-price model without consumption. The paper makes no claim of bibliographic priority for the coefficients (\ref{eq:newK})--(\ref{eq:newwidth}).
+
+\subsection{Organization}
+Section~\ref{sec:model} defines the control problem and Section~\ref{sec:reduced} derives its reduced equation and the frictionless tilt. Section~\ref{sec:branch} constructs the small-cost branch and Section~\ref{sec:verify} verifies that it is optimal. Section~\ref{sec:correction} states and proves the expansion. Section~\ref{sec:numerics} reports numerical tests of the theorem; Section~\ref{sec:nse} reports the NSE illustration separately. Section~\ref{sec:open} lists open problems. Appendix~\ref{app:requote} treats changes of reference price, Appendix~\ref{app:bt} a historical rebalancing experiment with a different objective, Appendix~\ref{app:ent} background on entropy decay, and Appendix~\ref{app:prov} the provenance of the numerical evidence.
+
+\section{Model, admissible portfolios and objective}\label{sec:model}
+Let $Z$ be a Brownian motion and $X$ an independent, observable continuous-time Markov chain on a finite set $\mathcal K$ with generator $Q$ (rates per year, communicating). Cash earns the constant rate $r$. The reference price solves
+\[
+dS_t=S_t\big(\mu_{X_t}\,dt+\sigma_{X_t}\,dZ_t\big),\qquad \sigma_i>0,
+\]
+with $\mu_i$ the arithmetic drift. In regime $i$ one share is bought at $(1+b_i)S$ and sold at $(1-s_i)S$, with $b_i\ge0$, $0\le s_i<1$. A strategy is a pair $(L,M)$ of nondecreasing, adapted c\`adl\`ag processes (cumulative shares bought and sold), with
+\[
+H_t=H_0+L_t-M_t,\qquad dB_t=rB_t\,dt-(1+b_{X_t})S_t\,dL_t+(1-s_{X_t})S_t\,dM_t .
+\]
+It is \emph{admissible} if $B_t\ge0$ and $H_t\ge0$ for all $t$ (no borrowing, no short sales). Marked wealth is $W_t=B_t+H_tS_t$, the weight is $x_t=H_tS_t/W_t\in[0,1]$, and the \emph{liquidation wealth} is $\Xi_t=B_t+(1-s_{X_t})S_tH_t$. With $\gamma>0$, $\gamma\neq1$, $\theta=1-\gamma$, the objective is the long-run equivalent safe rate
+\begin{equation}\label{eq:obj}
+\beta=\liminf_{T\to\infty}\frac1{\theta T}\log\E\big[\Xi_T^{\,\theta}\big],
+\end{equation}
+maximised over admissible strategies from a given initial position with positive wealth. This follows the criterion of \cite{GGMS}. The \emph{standalone} problem of regime $i$ is the same problem with the single state $i$ (generator zero).
+
+\begin{lemma}[conventions]\label{lem:conv}
+For admissible strategies $(1-\bar s)W\le\Xi\le W$ with $\bar s=\max_i s_i<1$. If $W'=B+kHS$ for a constant $k>0$, then $\min(1,k)\le W'/W\le\max(1,k)$. Hence replacing $\Xi$ by $W$ or $W'$ in \eqref{eq:obj} does not change $\beta$.
+\end{lemma}
+\begin{proof}
+$B,H\ge0$ gives $\Xi\le W$ and $\Xi\ge(1-\bar s)W$; $W'/W=1+(k-1)x$ with $x\in[0,1]$. Bounded ratios change $\log\E[\cdot^\theta]$ by a bounded amount.
+\end{proof}
+
+\section{The reduced variational inequality and the frictionless tilt}\label{sec:reduced}
+
+\subsection{Reduced equation}
+For an admissible strategy $u$ and horizon $T$, set $V^T(t,W,x,i)=\sup_u\E_{t,W,x,i}[\Xi_T^\theta/\theta]$. The positive scaled quantity $\theta V^T$ equals $\sup_u\E[\Xi_T^\theta]$ for $\theta>0$ and $\inf_u\E[\Xi_T^\theta]$ for $\theta<0$. Its logarithm divided by $\theta(T-t)$ is the finite-horizon equivalent rate. For the ergodic equation use the separated eigenfunction ansatz $e^{\theta\beta(T-t)}g_i(W,x)$ with $g_i=W^\theta e^{\theta\psi_i}/\theta$. A finite-horizon liquidation condition generally requires a terminal correction; identifying the ergodic eigenvalue with the optimal long-run growth rate requires verification (Theorem~\ref{th:verify}). Differentiating the time factor gives $-\theta\beta e^{\theta\beta(T-t)}$, producing the $-\beta$ term in the reduced equation because $\theta g_i>0$ for either sign of $\theta$.
+
+Between trades, $dW/W=(r+x(\mu_i-r))dt+x\sigma_i\,dZ_t$ and $dx=\chi(x)(\mu_i-r-x\sigma_i^2)dt+\chi(x)\sigma_i\,dZ_t$ with $\chi(x)=x(1-x)$. To see the origin of the risk-aversion term, divide the no-trade generator acting on $g_i$ by the positive $\theta g_i$. The wealth derivatives contribute $r+x(\mu_i-r)+(\theta-1)x^2\sigma_i^2/2$. The weight drift contributes $\chi(\mu_i-r-x\sigma_i^2)\psi_i'$, while the mixed derivative contributes $\theta x\chi\sigma_i^2\psi_i'$ through $d\langle W,x\rangle/W=x\chi\sigma_i^2dt$. The second weight derivative contributes $a_i(\psi_i''+\theta(\psi_i')^2)$. A state switch keeps physical holdings unchanged and adds $q_{ij}(g_j-g_i)/(\theta g_i)$. Summing gives
+\begin{align*}
+F_i[\psi](x)&=G_i(x)+\nu_i(x)\,\psi'+a_i(x)\big(\psi''+\theta\,\psi'^2\big),\quad
+\nu_i(x)=x(1-x)(\mu_i-r-\gamma\sigma_i^2x),\\
+G_i(x)&=r+x(\mu_i-r)-\tfrac12\gamma\sigma_i^2x^2,\qquad a_i(x)=\tfrac12\sigma_i^2x^2(1-x)^2,\\
+C_i[\psi](x)&=\sum_{j\ne i}\Lambda_{q_{ij}}\big(\psi_j(x)-\psi_i(x)\big),\qquad \Lambda_q(y)=\frac{q\,(e^{\theta y}-1)}{\theta}.
+\end{align*}
+A purchase of a fraction $\delta$ of wealth moves $(W,x)$ to $(W(1-b\delta),\,x+(1+bx)\delta+o(\delta))$, a sale to $(W(1-s\delta),\,x-(1-sx)\delta+o(\delta))$; requiring that neither increases $g_i$ gives $-s/(1-sx)\le\psi_i'\le b/(1+bx)$. The quasi-variational inequality (QVI) is
+\begin{equation}\label{eq:qvi}
+\max\Big\{F_i[\psi_i]+C_i[\psi]-\beta,\ \ -\big(\psi_i'+\tfrac{s}{1-sx}\big),\ \ \psi_i'-\tfrac{b}{1+bx}\Big\}=0,\quad x\in[0,1],\ i\in\mathcal K,
+\end{equation}
+with $\psi_{i_0}(x_0)=0$ at one point (the $\psi_i$ are defined up to a common constant). The continuation residual is $R_i=F_i[\psi_i]+C_i[\psi]-\beta$.
+
+\begin{remark}[coupling coordinates and the sign for $\gamma>1$]
+In log-certainty-equivalent coordinates $\psi$ the coupling is the exponential expression above, and \eqref{eq:qvi} keeps the form ``max'' for all $\gamma\ne1$, since $g$ is divided by $W^\theta e^{\theta\psi}/\theta$ with the factor $\theta$ cancelling. In power-value coordinates $v_i=e^{\theta\psi_i}>0$ the coupling is linear, $\sum_jq_{ij}(v_j-v_i)$, but multiplying through by $\theta v_i$ reverses the inequalities when $\gamma>1$ ($\theta<0$), so the problem is a ``max'' form for $\gamma<1$ and a ``min'' form for $\gamma>1$. Frictionless benchmark: $\beta^{\mathrm{fl}}=\lambda_{\max}\big(Q+\theta\,\mathrm{diag}(G_i(\pi_i^*))\big)/\theta$ with $\pi_i^*=\mathrm{clip}\big((\mu_i-r)/(\gamma\sigma_i^2),0,1\big)$; a numerical check used finite differences of $\log\mathbf 1^\top e^{(Q+\theta\,\mathrm{diag}\,G)T}\mathbf 1$ to confirm the growth rate of $\E[W_T^\theta]^{1/\theta}$ for a two-state example with $\gamma=0.5,2,5$, to $10^{-12}$.
+\end{remark}
+
+\subsection{Frictionless tilt and targets}
+Write $A_i=\gamma\sigma_i^2$, $x_i^*=(\mu_i-r)/(\gamma\sigma_i^2)$ and $g_i=G_i(x_i^*)$. The curvature of the reward is exact: $G_i(x)=g_i-A_i(x-x_i^*)^2/2$. In this paper the two targets are \emph{distinct and interior}, $x_i^*\in(0,1)$, and set $\epsilon_{ij}=\operatorname{sgn}(x_j^*-x_i^*)$. The frictionless long-run eigenfunctions are constant in the portfolio weight within each regime. Fix their common normalization by $c_0=0$. Solve
+\begin{equation}
+ \beta^0=g_i+\Lambda_{q_{ij}}(c_j-c_i),\qquad
+ \Lambda_{q_{01}}(d)-\Lambda_{q_{10}}(-d)=g_1-g_0,\quad d=c_1-c_0 .
+ \label{eq:tilt}
+\end{equation}
+The left side of the scalar equation is strictly increasing from $-\infty$ to $+\infty$. The \emph{tilted intensity}
+\[
+\Gamma^0_{ij}=q_{ij}\exp(\theta(c_j-c_i))
+\]
+is therefore positive and need not equal the physical switching rate $q_{ij}$. Throughout, a superscript $0$ on a growth rate, offset or tilted intensity denotes the zero-fee limit; the superscript $\sa$ denotes the standalone problem.
+
+\section{The small-cost branch}\label{sec:branch}
+\subsection{Setting}
+Assume fixed positive transition rates and variances, fixed distinct interior targets $t_i=x_i^*$ with $t_0<t_1$, $\gamma>0$, $\theta=1-\gamma\ne0$, exactly two regimes, and common fees $b_i=s_i=\lambda\in(0,1)$. (If $x_0^*>x_1^*$, interchange the two state labels, including their transition rates and opportunity parameters, before applying the construction. Returning to the original labels reverses the direction factor $\epsilon_{ij}$ relative to an upward shift; the width coefficient uses $|K_i|$ and is positive in both states.) Let $\rho$ be the positive right eigenvector of $Q+\theta\,\mathrm{diag}(G_i(t_i))$ for its spectral bound $\theta\beta^0$, normalized by $\rho_0=1$. Positivity follows by shifting the irreducible matrix by a sufficiently large multiple of the identity and applying Perron--Frobenius. Set $c_i=\log(\rho_i)/\theta$ and note $\Gamma^0_{ij}=q_{ij}\rho_j/\rho_i>0$. The eigenvector equation gives $\beta^0=G_i(t_i)+\Lambda_{q_{ij}}(c_j-c_i)$, i.e.\ \eqref{eq:tilt}. The following construction uses only the continuation equations and contact conditions as input.
+
+\begin{proposition}[local branch]\label{prop:branch}
+For sufficiently small positive $\lambda$ there is a classical single-band solution of the coupled QVI, locally unique in the scaled shooting parameters below after normalization. Its two bands are disjoint. The same construction gives the standalone branches. This statement concerns the stationary QVI.
+\end{proposition}
+
+\subsection{Regular shooting equations}
+Put $\varepsilon=\lambda^{1/3}$, $x=t_i+\varepsilon z$, with scaled endpoints $z_i^-<z_i^+$. Anchor the lower-target state at $\zeta_0=z_0^+$ and the higher at $\zeta_1=z_1^-$. Write $E_i=t_i+\varepsilon\zeta_i$ for these physical anchors, and set
+\[
+ \beta=\beta^0+\varepsilon^2 B,\qquad
+ \psi_i(x)=c_i+\varepsilon^2D_i+\varepsilon^4 V_i(z),\quad D_0=0,\quad P_i=V_i'.
+\]
+Solve $V_i'=P_i$ with $V_i(\zeta_i)=0$ jointly with the slope equation below. This pins $\psi_0(U_0)=0$. In the shooting equations only, write $\epsilon_0=+1$, $\epsilon_1=-1$ for the signs of the partner's trade slope on the focal interval. There the partner's value is exactly $c_j+\varepsilon^2D_j+T$, where
+\[
+ T=\log(1+\epsilon_i \varepsilon^3 x)-\log(1+\epsilon_i \varepsilon^3 E_j).
+\]
+With $a_i(x)=\sigma_i^2x^2(1-x)^2/2$, $\nu_i(x)=-A_i x(1-x)(x-t_i)$, and $\Lambda=\Lambda_{q_{ij}}$, the initial-value problem is
+\[
+ \begin{aligned}a_i(x)P_i'&=B+A_i z^2/2-\varepsilon \nu_i(x)P_i
+ -\varepsilon^4\theta a_i(x)P_i^2
+ \\ &\quad-\frac{\Lambda(c_j-c_i+\varepsilon^2(D_j-D_i)+T-\varepsilon^4V_i)-\Lambda(c_j-c_i)}{\varepsilon^2}.\end{aligned}
+\]
+The quotient extends analytically to $\varepsilon=0$ with value $\Gamma_{ij}^0(D_j-D_i)$ since $T=O(\varepsilon^3)$ analytically. At the anchor initialize $P_i$ with its required trade slope divided by $\varepsilon^3$. At the left edge the required value is $1/(1+\varepsilon^3x)$ and at the right edge it is $-1/(1-\varepsilon^3x)$. Integrate to the opposite edge, backwards for state zero. Impose the opposite edge value and the two contact equations $P_i'+\varepsilon^4P_i^2=0$ at $z_i^-,z_i^+$. This gives six residuals for $(B,D_1,z_0^-,z_0^+,z_1^-,z_1^+)$. Interior targets keep $a_i$ positive locally. Rescaling each integration interval affinely to a fixed interval gives smooth parameter dependence of all six residuals by the ordinary smooth-dependence theorem for initial-value problems.
+
+More explicitly, put $T=\varepsilon^3 T_1$ and
+$J=D_j-D_i+\varepsilon T_1-\varepsilon^2 V_i$. The logarithms defining
+$T$ have positive arguments near the limiting parameters and their power
+series give a jointly analytic $T_1$. The divided coupling increment equals
+\[
+ J\int_0^1\Lambda'(c_j-c_i+s\varepsilon^2J)\,ds .
+\]
+This expression also holds at zero by extension. After the affine change
+$z=\zeta_i+s(z_{\rm opp}-\zeta_i)$, $0\le s\le1$, both right sides
+for $(V_i,P_i)$ acquire the signed factor $z_{\rm opp}-\zeta_i$.
+The anchor slopes have nonzero denominators, and $a_i(t_i+\varepsilon z)$
+stays bounded away from zero on these compact intervals. Thus the IVP
+coefficients and initial data are jointly smooth through zero in the fee
+parameter and all shooting unknowns. The limiting polynomial solution
+exists on the full interval; smooth dependence on that interval yields
+jointly $C^4$ residuals in a neighborhood of the limiting root.
+
+\subsection{Limit and Jacobian}
+Set $a_*=a_i(t_i)$ in each state and $\mathcal H_i=B-\Gamma_{ij}^0(D_j-D_i)$. At $\varepsilon=0$ the equation reduces to $a_*P_i'=\mathcal H_i+A_i z^2/2$. The contact and slope-drop equations give
+\[
+ z_i^-=-\omega_i,\quad z_i^+=\omega_i,\quad \omega_i^3=3a_*/A_i,\quad \mathcal H_i=-A_i \omega_i^2/2 .
+\]
+The limiting slope is $(\tau^3-3\tau)/2$ for $\tau=z/\omega_i$. For the Jacobian calculation set $g=\Gamma_{01}^0$, $h=\Gamma_{10}^0$,
+so $(\mathcal H_0,\mathcal H_1)=(B-gD_1,B+hD_1)$.
+Multiply each residual in state $i$ by the fixed positive number $a_i(t_i)$.
+Take the opposite-edge slope errors first, in state order, then the
+contact errors at the left and right edges of state zero and of state one.
+At zero fee the first two scaled residuals are
+\[
+ -2a_0(t_0)-\int_{z_0^-}^{z_0^+}(\mathcal H_0+A_0 z^2/2)\,dz,\qquad
+  2a_1(t_1)+\int_{z_1^-}^{z_1^+}(\mathcal H_1+A_1 z^2/2)\,dz .
+\]
+The signs follow from shooting backwards in state zero and forwards in
+state one. Each integrand vanishes at both limits at the root. Each
+scaled contact residual is $\mathcal H_i+A_i(z_i^\pm)^2/2$.
+In the parameter order $(B,D_1,z_0^-,z_0^+,z_1^-,z_1^+)$ the derivative is therefore
+\[
+\begin{pmatrix}
+-2\omega_0&2g\omega_0&0&0&0&0\\
+2\omega_1&2h\omega_1&0&0&0&0\\
+1&-g&-A_0\omega_0&0&0&0\\
+1&-g&0&A_0\omega_0&0&0\\
+1&h&0&0&-A_1\omega_1&0\\
+1&h&0&0&0&A_1\omega_1
+\end{pmatrix}.
+\]
+Its block triangular determinant is
+$-4\omega_0\omega_1(g+h)(A_0\omega_0)^2(A_1\omega_1)^2<0$.
+Positive row scalings preserve invertibility of the original Jacobian.
+For completeness put $h_i^*=-A_i\omega_i^2/2$. At the root
+$D_1=(h_1^*-h_0^*)/(g+h)$ and $B=(h h_0^*+g h_1^*)/(g+h)$.
+In the standalone problem choose the upper anchor and the same positive
+row scaling. For columns $(B,z^-,z^+)$ the limiting residual derivative is
+\[
+ \begin{pmatrix}-2\omega&0&0\\1&-A\omega&0\\1&0&A\omega\end{pmatrix},
+ \qquad \det=2A^2\omega^3>0 .
+\]
+The minimum of the three local existence radii serves for all comparisons.
+The implicit-function theorem gives a smooth local branch, $L_i=t_i-\varepsilon\omega_i+O(\varepsilon^2)$, $U_i=t_i+\varepsilon\omega_i+O(\varepsilon^2)$, and $\sup|\psi_i'|=O(\varepsilon^3)$ on it. For one regime omit $D_1$ and the coupling, and use $\mathcal H=B$ in the same three-equation argument.
+
+\subsection{Gradient inequalities without a localization assumption}
+On the affine coordinate $\tau\in[-1,1]$ mapping to the actual band, the scaled slopes converge in $C^2$ to $f(\tau)=(\tau^3-3\tau)/2$ by the initial-value problem. The two scaled slacks are $1/(1+\varepsilon^3x)-P_i$ and $P_i+1/(1-\varepsilon^3x)$. The first has a double zero at the left edge by contact, and the second has a double zero at the right edge. Their limiting second derivatives there are respectively $-f''(-1)=3$ and $f''(1)=3$. Hence each has uniformly positive second derivative in a fixed one-sided neighborhood of its contact edge. Integrating twice gives strict positivity away from contact in that neighborhood. On the remaining compact interval its limit is strictly positive, so uniform convergence gives the required sign there too.
+
+\subsection{Exterior inequality}
+Extend each value by its logarithmic trade branch from each edge. The contact equations ensure $C^2$ gluing. Globally both gradients are $O(\varepsilon^3)$ and both values are bounded, hence $C_i'=O(\varepsilon^3)$ uniformly even where the partner changes branch. On a trade branch $p'=-p^2$, and the continuation residual reduces to $R_i=G_i+\nu_i p-\gamma a_i p^2+C_i-\beta$. Its derivative is $-A_i(x-t_i)+O(\varepsilon^3)$ uniformly since all polynomial coefficients and their derivatives are bounded on $[0,1]$. Outside the band $|x-t_i|\ge\varepsilon\omega_i/2$ for small $\varepsilon>0$. Thus $R_i$ increases on the buy branch and decreases on the sell branch. It vanishes at both contact points, giving strict exterior negativity. Together with continuation equality and the gradient inequalities this proves the claimed global QVI property. The construction does not establish uniqueness outside the local branch or identify the long-run control value via a stochastic verification theorem; the latter is the subject of the next section.
+
+\section{Optimality of the band policy}\label{sec:verify}
+
+\begin{theorem}[Optimality of the band policy]\label{th:verify}
+Work on the usual augmented filtration generated by the Brownian motion and the independent finite-state chain (or one preserving their Brownian and intensity characteristics). Start from a fixed state and deterministic positive marked wealth. Strategies are adapted, c\`adl\`ag, finite-valued cumulative purchases and sales of finite variation on compact horizons, self-financing at the current regime's bid and ask, with nonnegative shares and cash. A switch is observed before a simultaneous trade is executed. There is no price jump at the switch. Write $i$ for the current regime, $W=B+HS$, $x=HS/W$, $\Xi=W(1-s_i x)$, and $\theta=1-\gamma\ne0$, $\gamma>0$.
+
+Suppose there are a common number $\beta$, functions $\psi_i\in C^2[0,1]$, and bands $0<L_i<U_i<1$ satisfying the QVI \eqref{eq:qvi}. Specifically, the continuation residual $R_i=F_i+C_i-\beta$ is nonpositive everywhere and zero on the closed band. The slope lies between $-s_i/(1-s_i x)$ and $b_i/(1+b_i x)$, attaining the upper slope throughout the buy region and the lower slope throughout the sell region, including contact. Fees obey $b_i\ge0$, $0\le s_i<1$.
+
+Then every admissible policy has upper limiting equivalent safe rate at most $\beta$. Reflection in the current band, with immediate projection into the new band after switches and initial projection if necessary, attains an actual limit equal to $\beta$. In particular the supremum of the liminf criterion \eqref{eq:obj} equals $\beta$ for either sign of $\theta$.
+\end{theorem}
+\begin{proof}
+Fix the initial regime, price and pre-trade holdings. Then $Y_0^-=(W_{0-}\exp(\psi_{X_0}(x_{0-})))^\theta$ is finite, positive and deterministic.
+
+\textbf{1. Trading decreases adjusted wealth.} Put $\mathcal V_i=W\exp(\psi_i(x))$. At fixed price and regime the differential of $\log\mathcal V_i$ along a transaction is
+\[
+ [(1+b_i x)\psi_i'-b_i]\,S\,dL/W
+ +[-(1-s_i x)\psi_i'-s_i]\,S\,dM/W.
+\]
+Both coefficients are nonpositive. For a lump trade interpolate linearly between pre- and post-trade holdings, executing both order components proportionally. The nonnegative cash/share quadrant is convex. Integration gives $\mathcal V_{\rm after}\le\mathcal V_{\rm before}$, including by continuity at zero wealth. A one-way trade up to its contact point gives equality throughout. At a switch apply this calculation in the \emph{new} regime after first evaluating the new corrector at unchanged physical holdings. At fixed price a purchase to weight $y>x$ requires share notional $W(y-x)/(1+b_i y)$, and a sale to $y<x$ requires $W(x-y)/(1-s_i y)$. These trades leave positive wealth and nonnegative holdings when $y$ is in the band.
+
+\textbf{2. A comparison with a true martingale.} Let $Y=e^{-\theta\beta t}\mathcal V_{X_t}^{\theta}$, and $Y_0^-$ be its value before any initial trade. Write $N_{ij}$ for the switch counts, with compensated versions $\widetilde N_{ij}$ having compensator removed at rate $\mathbf 1_{X_{t-}=i}q_{ij}$. At predictable pre-trade weights define
+\[
+ \varsigma_i=\theta\sigma_i[x+x(1-x)\psi_i'(x)],\qquad
+ J_{ij}=\exp\{\theta(\psi_j(x)-\psi_i(x))\}.
+\]
+Let $\mathcal E$, initially one, solve
+\[
+ d\mathcal E/\mathcal E_- = \varsigma_{X_-}\,dZ+\sum_{i\ne j}(J_{ij}-1)\,d\widetilde N_{ij}.
+\]
+This stochastic exponential is strictly positive. Its Brownian coefficient, jump multipliers and intensities are bounded uniformly in the policy. In particular the predictable quadratic variation rate of its stochastic logarithm is bounded by a constant $c$. Applying the square formula to the stopped exponential, taking expectations and using Gronwall gives $\E\,\mathcal E_{T\wedge\tau_n}^2\le e^{cT}$ for a localizing sequence. Hence $\E\,\mathcal E_T=1$ for every finite $T$.
+
+Between trade jumps, It\^o's formula and the no-trade generator of Section~\ref{sec:reduced} give $Y$ exactly the same relative Brownian and compensated switch terms as $\mathcal E$, plus relative drift $\theta R_i\,dt$ and the continuous trading term $\theta\,d_{\rm trade}\log\mathcal V_i$ of part 1. In this decomposition the compensated switch term accounts solely for the regime update at unchanged holdings. Equivalently, for $\Pi=Y/(Y_0^-\mathcal E)$ the continuous finite-variation change of $\log\Pi$ is $\theta R_i\,dt+\theta\,d_{\rm trade}^{c}\log\mathcal V_i$: the common stochastic exponential terms cancel. At each lump trade the multiplier of $\Pi$ is $(\mathcal V_{\rm after}/\mathcal V_{\rm before\ trade})^\theta$, using the same post-switch regime in both factors. This follows also by dividing the full switch-and-trade multiplier by $J_{ij}$. The initial trade has the same rule. These calculations localize away from zero wealth; the finite-variation change formula includes countably many trade jumps by the semimartingale chain rule.
+
+Thus pathwise $Y_T\le Y_0^- \mathcal E_T$ for $\theta>0$, and $Y_T\ge Y_0^-\mathcal E_T$ for $\theta<0$. At bankruptcy use $0^\theta=0$ or $+\infty$, respectively, and extend $x$ by zero in the density. To check absorption, let $N_0=1$ and take
+$dN_t/N_t=[r+x_{t-}(\mu_{X_{t-}}-r)]dt+x_{t-}\sigma_{X_{t-}}\,dZ_t$,
+using weight zero at zero pre-trade wealth. The coefficients are bounded
+and $N$ is continuous and strictly positive. Self-financing and the
+product rule give, including lump trades at post-switch fees,
+\[
+ \frac{W_t}{N_t}=W_{0-}-
+ \int_{[0,t]}\frac{S_u}{N_u}\bigl(b_{X_u}\,dL_u+s_{X_u}\,dM_u\bigr).
+\]
+The ratio is nonnegative by admissibility and nonincreasing by the fee
+signs. Once it or its left limit is zero it remains zero.
+The comparisons extend to those paths. Taking expectations preserves the stated directions, even if a negative moment is infinite. In particular the negative-power argument requires no integrability of the controlled negative moment to pass from a stopped lower bound.
+
+\textbf{3. Constructing the attaining policy.} After projection use the log odds $\varrho=\log(HS/B)$ between consecutive regime switches. The two finite reflecting endpoints are the logits of $L_i,U_i$. With fixed holdings the log odds increments equal $(\mu_i-r-\sigma_i^2/2)dt+\sigma_i\,dZ$. Apply the ordinary two-sided interval Skorokhod map to this continuous driving path starting at the projected point. It yields a unique reflected path and continuous nondecreasing regulators $k^+,k^-$ of locally finite variation, increasing only at the lower and upper endpoints respectively. The interval result used here is due to Kruk et al.~\cite{KLRS}.
+
+For an explicit self-financing implementation set $x=(1+e^{-\varrho})^{-1}$ and
+\[
+ du^+=\frac{x(1-x)}{1+b_i x}\,dk^+,\qquad
+ du^-=\frac{x(1-x)}{1-s_i x}\,dk^- .
+\]
+Solve the scalar linear equation $dW/W=[r+x(\mu_i-r)]dt+x\sigma_i\,dZ-b_i\,du^+-s_i\,du^-$, and trade $dL=W\,du^+/S,\ dM=W\,du^-/S$. Its continuous exponential stays positive on each finite segment. To check the reconstruction, It\^o's formula for the logistic function gives the no-trade weight diffusion of Section~\ref{sec:reduced} plus regulator terms $(1+b_ix)du^+-(1-s_ix)du^-$. The product rule then gives $d(xW)=xW\,dS/S+W(du^+-du^-)$, so $H=xW/S$ has exactly the specified trades. Subtraction from $W$ gives the stated self-financing cash equation. All holdings are nonnegative, and share trades have finite variation on finite horizons since $W/S$ is pathwise bounded there on each segment. At each switch project the old weight to the nearest point of the new closed interval using part 1; restart with the same Brownian driver. Finite rates give finitely many switches on every compact horizon. The interval reflection map uses only the driving path up to the current time. Stopping each segment at the next switch and restarting from the observed state therefore preserves adaptedness. This constructs an admissible policy, including from all-cash and all-stock initial positions via initial projection.
+
+Along it $R_i=0$ for Lebesgue-almost every time. Continuous regulators act only at equality of their respective trading constraints. Each projection lies entirely on a trading branch of the new regime and preserves $\mathcal V$ in that regime. Thus $\Pi=1$ and $\E\,Y_T=Y_0^-$ for every $T$.
+
+\textbf{4. Returning to the objective.} For positive wealth, $\Xi/\mathcal V_i=(1-s_i x)e^{-\psi_i(x)}$ ranges in a fixed compact subinterval of $(0,\infty)$. Raising this ratio to either fixed power changes $\log\E[\mathcal V_{X_T}^\theta]$ by at most a horizon-independent constant when replacing $\mathcal V$ by $\Xi$, with the same extended-value comparison at zero or infinite moments. By part 2, division by $\theta T$ gives an upper bound $\beta+O(1/T)$ for either sign. Part 3 gives a two-sided $O(1/T)$ bound around $\beta$ for the band policy. Taking limits proves the theorem.
+\end{proof}
+
+\section{The first switching correction}\label{sec:correction}
+\subsection{Setting and result}
+Work with two observable regimes, fixed $q_{01},q_{10}>0$, and the continuous-price diffusion of Section~\ref{sec:model}. Set $b=s=\lambda$ on each side of the trade. Risk aversion $\gamma>0$, $\theta=1-\gamma\ne0$, the cash rate, the variances, and the two distinct interior targets $x_i^*$ are fixed as $\lambda\downarrow0$. Measure every weight at the same reference price. Denote the lower and upper boundaries of the coupled problem by $L_i,U_i$ and those of the standalone problem of regime $i$ at the \emph{same positive fee} by $L_i^{\sa},U_i^{\sa}$. Put
+\[
+ m_i=(L_i+U_i)/2-x_i^*,\quad \delta_i=(U_i-L_i)/2,\quad
+ \Delta m_i=m_i-m_i^{\sa},\quad \Delta\delta_i=\delta_i-\delta_i^{\sa}.
+\]
+
+\begin{theorem}[First correction to the optimal bands]\label{th:shift}
+Under the fixed-parameter assumptions above, compare the coupled optimal bands constructed in Section~\ref{sec:branch} and verified by Theorem~\ref{th:verify} with their standalone counterparts at the same fee. As $\lambda\downarrow0$,
+\begin{align}
+ \Delta m_i &=K_i\lambda+o(\lambda),&
+ K_i&=\frac{\epsilon_{ij}\Gamma^0_{ij}}{\gamma\sigma_i^2},\label{eq:newK}\\
+ \Delta\delta_i&=\tfrac25|K_i|\lambda+o(\lambda).&&\label{eq:newwidth}
+\end{align}
+On the constructed branches both remainders are $O(\lambda^{4/3})$ for fixed parameters, as shown below; the endpoint differences inherit the same error bound.
+Consequently the lower and upper endpoint coefficients are $K_i-\tfrac25|K_i|$ and $K_i+\tfrac25|K_i|$, respectively.
+\end{theorem}
+A positive shift moves both endpoints upward; the ratio of the lower shift to the upper shift tends to $3/7$. For a negative shift it tends to $7/3$. The half-width correction compares two widths of order $\lambda^{1/3}$.
+
+\subsection{Localization from the global variational inequality}
+\begin{lemma}[conditional localization]\label{lem:loc}
+Fix two communicating regimes, $\theta=1-\gamma\ne0$, and distinct frictionless targets $x_i^*\in(0,1)$. Write $G_i(x)=g_i-A_i(x-x_i^*)^2/2$, where $A_i=\gamma\sigma_i^2>0$, and let $a_i(x)=\sigma_i^2x^2(1-x)^2/2$. Denote the coefficient of $\psi_i'$ in the continuation operator by $\nu_i(x)$, and the switching term by $C_i(x)=\Lambda_{q_{ij}}(\psi_j(x)-\psi_i(x))$, where $\Lambda_q(y)=q(e^{\theta y}-1)/\theta$. All model parameters except the symmetric per-side fee $\lambda$ are fixed.
+
+Assume for every sufficiently small fee there is a classical single-band solution on $[0,1]$ with two interior free boundaries $L_i<U_i$ in each state, buy below and sell above. Require the global gradient constraints, smooth contact at both endpoints, equality of the continuation equation throughout the closed band, and its inequality everywhere:
+\[
+ G_i+\nu_i p_i+a_i(p_i'+\theta p_i^2)+C_i\le\beta,\qquad p_i=\psi_i'.
+\]
+It suffices that $p_i$ be locally absolutely continuous in the interior and the inequality hold almost everywhere, with the stated contact and one-sided continuation equalities. No uniform separation of the endpoints from $0,1$, no localization rate, and no a priori convergence of the switching term is assumed.
+
+There are constants $c,C>0$ independent of small $\lambda$ such that
+\[
+ \max_{z\in\{L_i,U_i\}}|z-x_i^*|\le C\lambda^{1/3},\qquad
+ c\lambda^{1/3}\le U_i-L_i\le C\lambda^{1/3}.
+\]
+Moreover $\psi_1-\psi_0=d^0+O(\lambda^{2/3})$ uniformly, where $\Lambda_{q_{01}}(d^0)-\Lambda_{q_{10}}(-d^0)=g_1-g_0$, and $\beta=\beta^0+O(\lambda^{2/3})$ with $\beta^0=g_0+\Lambda_{q_{01}}(d^0)$.
+\end{lemma}
+\begin{proof}
+Write $E=\psi_1-\psi_0$. Globally $|p_i|\le\lambda/(1-\lambda)$, so $\operatorname{osc}E=O(\lambda)$. At either band endpoint $z$ the trade-branch derivatives satisfy $p_i'(z)=-p_i(z)^2$; hence
+\[
+ \beta-C_i(z)=G_i(z)+O(\lambda)
+\]
+uniformly, since the coefficients are bounded on $[0,1]$. Set $d=E(L_0)$ and $e=d-E(L_1)=O(\lambda)$. Subtract the lower endpoint identities to obtain
+$\Lambda_{q_{01}}(d)-\Lambda_{q_{10}}(-d+e)=G_1(L_1)-G_0(L_0)+O(\lambda)$. The right side is bounded before knowing where the endpoints are. For $H(v)=\Lambda_{q_{01}}(v)-\Lambda_{q_{10}}(-v)$ the left side lies between $H(d-|e|)$ and $H(d+|e|)$. Since $H$ is strictly increasing onto $\mathbb R$, $d$ is uniformly bounded. Consequently both switching terms have oscillation $O(\lambda)$, by boundedness of $\Lambda_q'$ on the resulting compact interval.
+
+For each regime average the global continuation inequality over $I=[x_i^*-h,x_i^*+h]$, with $h=\lambda^{1/3}$ small enough that $I\subset(0,1)$. The quadratic reward averages to $g_i-A_i h^2/6$. Integration by parts gives
+\[
+ \left|\frac{1}{2h}\int_I a_i p_i'\,dx\right|
+ \le \frac{|[a_i p_i]_{\partial I}|+\int_I |a_i' p_i|\,dx}{2h}
+ =O(\lambda/h+\lambda).
+\]
+The drift and squared-gradient terms are $O(\lambda)$ and $O(\lambda^2)$; the average of $C_i$ differs from $C_i(z)$ by $O(\lambda)$ for any $z$. Thus $\beta-C_i(z)\ge g_i-O(\lambda^{2/3})$. At either endpoint, the contact identity gives $A_i(z-x_i^*)^2/2\le O(\lambda^{2/3})$, proving localization and the upper width bound.
+
+Throughout the band $G_i=g_i+O(\lambda^{2/3})$, and the endpoint identity plus oscillation gives $\beta-C_i=g_i+O(\lambda^{2/3})$. Localization and the interior target give $a_i\ge a_{\min}>0$ there for all sufficiently small fees. The continuation equality then yields $\sup_{[L_i,U_i]}|p_i'|=O(\lambda^{2/3})$. The exact endpoint drop $p_i(L_i)-p_i(U_i)=\lambda/(1+\lambda L_i)+\lambda/(1-\lambda U_i)$ is bounded below by a positive constant times $\lambda$. Integration across the band proves the lower width bound.
+
+Finally, substituting the endpoint location estimates in the subtracted identity gives $H(d)=g_1-g_0+O(\lambda^{2/3})$. Since $H'$ is positive and bounded away from zero on the compact interval in use, $d=d^0+O(\lambda^{2/3})$. The global oscillation estimate and one endpoint identity give the remaining assertions.
+\end{proof}
+
+For $2C\lambda^{1/3}<|x_1^*-x_0^*|$, the two localization neighborhoods are disjoint. This gives disjoint, correctly ordered bands for all sufficiently small costs. The same averaging and drop arguments apply to the standalone problem with $C_i=0$. The branch of Proposition~\ref{prop:branch} satisfies the hypotheses of Lemma~\ref{lem:loc}: it is a classical single-band solution with the global inequality, proved in Section~\ref{sec:branch} without using the lemma. The lemma is therefore not needed to localize the constructed branch itself, whose endpoints are already $t_i\mp\varepsilon\omega_i+O(\varepsilon^2)$; its role is to show that \emph{any} classical solution with the stated properties has the same band scale and coupling offset. The lemma assumes existence of such a branch and the global inequality; a local free-boundary collocation solution alone does not certify either global optimality or the inequality throughout the trading regions.
+
+\subsection{Local proof of Theorem~\ref{th:shift}}
+\paragraph{Endpoint balance.}
+Fix $i$ and suppress its subscript. Write $y=x-x_i^*$, $\ell=L-x_i^*$, $u=U-x_i^*$, $w=u-\ell=2\delta$, $m=(u+\ell)/2$, $p=\psi_i'$, $\chi=x(1-x)$ and $a_*=a_i(x_i^*)$. Localization gives $w\asymp\lambda^{1/3}$ and $|y|=O(\lambda^{1/3})$; all error bounds on the band below are uniform. Distinct targets imply that, throughout this interval, the other regime is on a trading branch with derivative $\epsilon_{ij}\lambda/(1+\epsilon_{ij}\lambda x)$. At the two endpoints let $\lambda_L=\lambda/(1+\lambda L)$ and $\lambda_U=\lambda/(1-\lambda U)$. Then $p(L)=\lambda_L$, $p(U)=-\lambda_U$, and $p'=-p^2$ at contact. Subtract the continuation equations:
+\begin{equation}
+ A w m=[\nu_i p]_L^U-\gamma[a_i p^2]_L^U+[C_i]_L^U,\qquad \nu_i=-A\chi y .
+ \label{eq:endbalance}
+\end{equation}
+Here $[f]_L^U=f(U)-f(L)$. The drift difference is $A\lambda(\chi(U)u+\chi(L)\ell)+O(\lambda^2\delta)=O(\lambda|m|+\lambda\delta^2+\lambda^2\delta)$ since $\chi$ is smooth. The contact term is $O(\lambda^2)$. The bounded tilt and the gradient bounds give $[C_i]_L^U=O(\lambda w)$. Dividing by $w$ and absorbing the $O(\lambda |m|/w)$ term gives $m=O(\lambda)$, also in the standalone case.
+
+\paragraph{Inner profile and the drop in slope.}
+Let $\mathcal I f$ be the affine interpolant of the endpoint values of $f$, and set $\mathcal D f=f-\mathcal I f$. With $\mathcal B=\nu_i p+a_i\theta p^2+C_i$, continuation and contact give the exact decomposition
+\[
+ a_i p'=\tfrac A2(y-\ell)(y-u)-\mathcal D\mathcal B+\mathcal I(a_i p').
+\]
+The interpolated contact term is $O(\lambda^2)$; the oscillation of $C_i$ is $O(\lambda w)$ and $\nu_i p=O(\lambda\delta)$. In $\tau=(y-m)/\delta\in[-1,1]$ the leading relation becomes
+\[
+ p'(x_i^*+m+\delta \tau)=\frac{A\delta^2}{2a_*}(\tau^2-1)+O(\delta^3).
+\]
+Integrating across the band gives $A\delta^3/(3a_*)=\lambda+O(\delta^4)$. A second use of the same integral, now from $-1$ to a general $\tau$, gives the shared derivative profile
+\[
+ p/\lambda=f(\tau)+O(\delta),\qquad f(\tau)=(\tau^3-3\tau)/2 .
+\]
+It has zero mean. Thus $P=\int_L^U p\,dx=O(\lambda\delta^2)=o(\lambda w)$ even though $p$ itself has order $\lambda$.
+
+\paragraph{Centre shift.}
+For $E=\psi_j-\psi_i$, set $\Gamma_L=q_{ij}e^{\theta E(L)}$. Only increments of $C_i$ enter \eqref{eq:endbalance}, and Taylor expansion about the actual left endpoint gives
+\[
+ C_i(x)-C_i(L)=\Gamma_L(E(x)-E(L))+O((\lambda w)^2).
+\]
+In particular $[C_i]_L^U=\Gamma_L(\epsilon_{ij}\lambda w-P)+O(\lambda^2 w+(\lambda w)^2)$. By Lemma~\ref{lem:loc}, $E(L)=d^0_{ij}+O(\lambda^{2/3})$, hence $\Gamma_L=\Gamma^0_{ij}+O(\lambda^{2/3})$; this error multiplies an increment of size $O(\lambda w)$ and contributes $O(\lambda^2)$ to $[C_i]_L^U$. Using $m=O(\lambda)$, the two remaining terms in \eqref{eq:endbalance} are $o(\lambda w)$. The standalone equation has the same estimates and zero coupling, so $m^{\sa}=o(\lambda)$. Dividing \eqref{eq:endbalance} by $Aw$ and subtracting gives \eqref{eq:newK}.
+
+\paragraph{Width difference.}
+Let $\Phi(x)=\int_L^x p(v)\,dv$. The common profile gives
+\[
+ \Phi(x)=\lambda\delta F(\tau)+O(\lambda\delta^2),\qquad
+ F(\tau)=\frac{(\tau^2-1)(\tau^2-5)}8,\quad F(\pm1)=0,\quad
+ \int_{-1}^1 F(\tau)\,d\tau=\tfrac45 .
+\]
+Applying $\mathcal D$ removes the constant and linear parts of the other regime's trade-branch value. Its nonlinear remainder is $O(\lambda^2 w^2)$ by the explicit derivative on that branch. Hence $-\mathcal D C_i=\Gamma_L\mathcal D\Phi+O((\lambda w)^2)$ and
+\[
+ \int_L^U \frac{-\mathcal D C_i}{a_i}\,dx
+ = \frac{4\Gamma^0_{ij}}{5 a_*}\lambda\delta^2+o(\lambda^{5/3}).
+\]
+In supremum norm on the band,
+$\|\mathcal D(\nu_i p)\|_\infty=O(\lambda\delta)$,
+$\|\mathcal DC_i\|_\infty=O(\lambda w)$ and
+$\|\mathcal I(a_i p')\|_\infty=O(\lambda^2)$:
+affine interpolation has norm one, the coupling defect is bounded by its
+oscillation, and the endpoint slopes satisfy contact. In particular the
+common drift coefficient is
+$B_2=(A\chi_*/a_*)\int_{-1}^1(1+\tau f(\tau))\,d\tau
+=6A\chi_*/(5a_*)$, with $\chi_*=x_i^*(1-x_i^*)$.
+The uniform $O(\delta)$ error in $p/\lambda$ contributes
+$O(\lambda\delta^3)=O(\lambda^2)$ to the integrated drift defect.
+The subtraction requires care because each standalone half-width can differ from its leading cube-root value at the order of the switching effect. The integral of the quadratic term divided by $a_i$ is $-2A\delta^3/(3a_*)+B_1\delta^5+O(\lambda^2)$, by Taylor expansion of $1/a_i$ about $x_i^*$, symmetry in $\tau$, and $m=O(\lambda)$. Here $B_1$ depends only on $a_i,A,x_i^*$. For the drift, $\nu_ip=-A\chi(x_i^*)\lambda\delta\,\tau f(\tau)+O(\lambda\delta^2)$, so its integrated interpolation defect contributes $B_2\lambda\delta^2+O(\lambda^2)$ with the same $B_2$ for both solves. The $p^2$ and interpolated contact terms contribute $O(\lambda^2w)$. Finally $p(U)-p(L)=-2\lambda+O(\lambda^2)$. Explicitly, with $r_2=\tfrac12(1/a_i)''(x_i^*)$, $B_1=(A r_2/2)\int_{-1}^1(\tau^4-\tau^2)\,d\tau=-2A r_2/15$. Both expansions use this same coefficient. Combining these facts gives, in the coupled case,
+\[
+ -2\lambda=-\frac{2A}{3a_*}\delta^3+B_1\delta^5+
+ B_2\lambda\delta^2+\frac{4\Gamma^0_{ij}}{5a_*}\lambda\delta^2
+ +o(\lambda^{5/3}).
+\]
+The standalone expansion uses $\delta^{\sa}$ and omits the last explicit term. First each expansion implies $\delta^3,(\delta^{\sa})^3=3a_*\lambda/A+O(\lambda^{5/3})$, whence $\delta-\delta^{\sa}=O(\lambda)$. Then $\delta^5-(\delta^{\sa})^5=O(\lambda^{7/3})$ and $\lambda(\delta^2-(\delta^{\sa})^2)=O(\lambda^{7/3})$. Subtract and use $\delta^3-(\delta^{\sa})^3=3\delta^2(\delta-\delta^{\sa})+o(\lambda^{5/3})$ to obtain \eqref{eq:newwidth}. This proves the expansion for the verified optimal bands. \hfill$\square$
+
+\paragraph{Remainder for the constructed branch.}
+Fix the model parameters in Proposition~\ref{prop:branch}.
+For both the coupled and standalone shooting problems the regularized
+initial-value system and its contact residuals are smooth in
+$\varepsilon=\lambda^{1/3}$ through zero. The nonsingular Jacobian therefore
+gives scaled endpoints smooth in $\varepsilon$ near zero. Physical endpoints
+are $t_i+\varepsilon z_i^\pm(\varepsilon)$, so the differences of centres
+and of half-widths each extend to a $C^4$ function $H(\varepsilon)$ at zero.
+Theorem~\ref{th:shift} gives $H(\varepsilon)=c\varepsilon^3+o(\varepsilon^3)$
+from the right, with $c=K_i$ or $c=2|K_i|/5$, respectively.
+Comparison with the third-order Taylor polynomial forces the coefficients
+of degrees zero through two to vanish and the cubic coefficient to equal $c$.
+Boundedness of the fourth derivative on a sufficiently small closed interval
+then gives $H(\varepsilon)=c\varepsilon^3+O(\varepsilon^4)$.
+Thus the error in each unscaled boundary correction is $O(\lambda^{4/3})$
+for this fixed parameter set. Neither an explicit error constant nor a
+uniform fee cutoff follows from this argument.
+
+\paragraph{Range.} The argument keeps target separation and switching intensities fixed as the spread shrinks. Targets approaching one another, vanishing distance to the long-only constraint, and transition intensities increasing with falling costs require different estimates. Identical opportunities give zero switching correction and lie outside the disjoint-band expansion. The fixed-parameter estimate gives no error bound for the calibrated Indian basket.
+
+\section{Numerical tests of the theorem}\label{sec:numerics}
+The grid calculations use one basket/cash operator and one proportional-fee convention throughout. Tables were reconstructed from the saved solver outputs; the independent collocation experiment uses a separate continuous free-boundary formulation. Appendix~\ref{app:prov} identifies available files and flags calculations whose source artifacts are not archived. All parameter sets in this section are stylized (targets $0.35$ and $0.65$, or $0.5$); none uses the NSE calibration of Section~\ref{sec:nse}. Each coupled band is compared with the standalone band of the same regime at the same fee, as in Section~\ref{sec:comparison}.
+
+\subsection{The grid scheme}
+\label{sec:scheme}
+Uniform grid $x_j=j/n$ on $[0,1]$ in each regime. With $u=e^{\theta\psi}$ one has $F_i+C_i-G_i=\frac1{\theta u_i}\big[a_iu_i''+\nu_iu_i'+\sum_jq_{ij}(u_j-u_i)\big]$, and the code (\texttt{basket\_cash\_hjb.py}) discretises this linear operator with second-order central differences for $u''$ and upwind differences for $u'$, then converts back using $(e^{\theta\delta}-1)/\theta$ for each increment $\delta$ of $\psi$; the off-diagonal weights are nonnegative by construction. The buy and sell constraints are integrated exactly over each cell ($\psi_{j+1}-\psi_j\le\log(1+bh/(1+bx_j))$ and $\psi_{j-1}-\psi_j\le\log(1+sh/(1-sx_j))$, i.e.\ $\psi-\log(1+bx)$ is nonincreasing and $\psi-\log(1-sx)$ is nondecreasing), with $h=1/n$. The discrete system is solved by Howard policy iteration over the three branches, starting from a policy built from the clipped Merton target and a cube-root width; each policy is evaluated by a sparse linear solve with the normalisation row, with a pseudo-time regularisation if the evaluation is singular or the step is large. Iteration stops when the sup-norm of the discrete residual is below $5\times10^{-12}$. The inaction set is read off as the contiguous set of nodes in branch~1 (the solver aborts if it is not contiguous), so reported boundaries are grid nodes, accurate to about one cell $h=1/n$. Monotone convergence of the scheme and of the policy iteration is not proved (Open problem~\ref{op:conv}).
+
+\subsection{Single-regime width check (the standalone baseline)}
+With $r=0.04$, $\mu=0.08$, $\sigma^2=0.04$, $\gamma=2$ the Merton target is $\pi^*=\tfrac12$, and the leading-order half-width implemented in the runner is $\big(\tfrac{3(b+s)}{4\gamma}\pi^{*2}(1-\pi^*)^2\big)^{1/3}$, which for $b=s=\lambda$ reduces to $(3\lambda\pi^{*2}(1-\pi^*)^2/2\gamma)^{1/3}$ and matches the single-regime expansion in \cite{GGMS} at leading order. Table~\ref{tab:cube} reports the numerical half-width on $n=16{,}000$. The relative difference falls from $+1.3\%$ at $\lambda=0.8\%$ to $+0.19\%$ at $0.1\%$. For $\lambda\le1.25\times10^{-4}$ the entry $-0.156\%$ repeats to all printed digits for three costs and both grids ($n=4000$ and $16{,}000$): these half-widths ($0.018$, $0.009$, $0.0045$) are exact multiples of the cell size, which is consistent with grid quantisation.
+
+\begin{table}[ht]
+\centering\small
+\caption{Standalone (single regime) half-width, $b=s=\lambda$, $n=16{,}000$. Source: \texttt{basket\_cash\_results.csv}, case \texttt{single}.}\label{tab:cube}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$\lambda$ & numerical half-width & leading-order & relative difference\\
+\midrule
+0.008 & 0.0730625 & 0.0721125 & 1.317\%\\
+0.004 & 0.0576875 & 0.0572357 & 0.789\%\\
+0.002 & 0.045625 & 0.045428 & 0.434\%\\
+0.001 & 0.036125 & 0.0360562 & 0.191\%\\
+0.000125 & 0.018 & 0.0180281 & -0.156\%\\
+1.5625e-05 & 0.009 & 0.00901406 & -0.156\%\\
+1.95313e-06 & 0.0045 & 0.00450703 & -0.156\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paired grid experiment: coupled minus standalone}
+\label{sec:paired}
+For regime $i$, let $L_i,U_i$ denote the coupled no-trade boundaries and $L_i^{\sa},U_i^{\sa}$ the boundaries computed with that regime alone. Define the centre correction $\Delta m_i=(U_i+L_i-U_i^{\sa}-L_i^{\sa})/2$ and the half-width correction $\Delta\delta_i=(U_i-L_i-U_i^{\sa}+L_i^{\sa})/2$. Both comparisons use the same quote. This controlled experiment uses $r=0.04$, $\gamma=2$, annual variance $0.04$ in both regimes, and drifts giving targets $0.35$ and $0.65$. Both transition intensities equal $q$ per year; both sides of every trade cost $\lambda$. Each standalone comparison uses the same fees, dynamics and grid as the corresponding coupled solve.
+
+\begin{table}[ht]
+\centering\small
+\caption{Paired differences for the lower-target regime, $q=1$, $16{,}000$ grid intervals (fractions of wealth).}\label{tab:paired}
+\begin{tabular}{rrrr}
+\toprule
+$\lambda$ & $\Delta m_0$ & $\Delta\delta_0$ & $\Delta m_0/\lambda$\\
+\midrule
+0.0020000 & 0.0255625 & 0.0133125 & 12.78\\
+0.0010000 & 0.0127188 & 0.0060938 & 12.72\\
+0.0005000 & 0.0063125 & 0.0028750 & 12.63\\
+0.0002500 & 0.0031563 & 0.0014063 & 12.63\\
+0.0001250 & 0.0015625 & 0.0006250 & 12.50\\
+0.0000625 & 0.0007813 & 0.0002813 & 12.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+At $\lambda=0.00025$, meshes with 4,000, 8,000 and 16,000 intervals give $\Delta m_0=0.003125$, $0.0031875$ and $0.00315625$. The corresponding fine-grid correction in the higher-target regime is $-0.0031875$. Holding costs fixed and setting $q=0.5,1,2$ yields lower-regime centre corrections of $0.0015625$, $0.00315625$ and $0.0063125$.
+
+The paired differences are consistent with the order derived in Theorem~\ref{th:shift}. For this parameter family $d=c_1-c_0=\operatorname{arsinh}(0.006)$, $\Gamma^0_{01}=e^{-d}$ and $\Gamma^0_{10}=e^d$. Equation~\eqref{eq:newK} predicts $K_0=12.425$ and $K_1=-12.575$. At the smallest fee on the fine grid the lower-state centre displacement spans 12.5 cells; its half-width displacement spans 4.5 cells. To resolve sub-cell uncertainty the collocation calculation solves the continuous contact equations using a separate method.
+
+\subsection{Independent free-boundary collocation}
+Keep $r=0.04$, $\gamma=2$ and targets $(0.35,0.65)$, set annual variances to $(0.04,0.09)$ and intensities to $(q_{01},q_{10})=(1,3)$. The drifts are $r+\gamma\sigma_i^2 x_i^*$. The frictionless calculation gives $d=0.00826$, $\Gamma^0_{01}=0.99177$ and $\Gamma^0_{10}=3.0249$. The two theoretical centre coefficients are $12.3971$ and $-16.8050$; the corresponding width coefficients are $4.95885$ and $6.72199$.
+
+The collocation code solves the coupled continuation ODE on each unknown interval using $\tau=(x-L_i)/(U_i-L_i)\in[0,1]$, with unknown growth, endpoints and partner contact values. It uses the exact logarithmic trade value outside the other band's edge: for signed direction $\epsilon$ and edge $z$, the value increment is $\log[(1+\epsilon\lambda x)/(1+\epsilon\lambda z)]$. Both slope conditions and $p'=-p^2$ are imposed at contact, along with one normalization. Standalone endpoints are computed by a separate one-regime solve at the same fee. This procedure imposes a disjoint smooth branch. A separate diagnostic evaluates all three QVI residuals on both sides of each contact and throughout all five intervals (2,001 sample points per interval). Across the equal- and unequal-parameter examples at fees $10^{-3},1.25\times10^{-4},10^{-6},10^{-8}$, the largest sampled absolute QVI residual is $9.94\times10^{-11}$ at solver tolerance $10^{-6}$ and $1.39\times10^{-12}$ at tolerance $10^{-8}$. These sampled residuals are numerical evidence for the inequalities; the analytical argument for small fees is in Section~\ref{sec:branch}.
+
+\begin{table}[ht]\centering\small
+\caption{Coupled minus standalone differences divided by the per-side fee. Collocation tolerance $10^{-8}$.}\label{tab:colloc}
+\begin{tabular}{rrrrr}\toprule
+Fee & Center 0 & Center 1 & Half-width 0 & Half-width 1\\ \midrule
+0.00012500 & 12.5293 & -16.9831 & 5.3298 & 7.3120\\
+0.00006000 & 12.4972 & -16.9402 & 5.2169 & 7.1246\\
+0.00001000 & 12.4489 & -16.8751 & 5.0725 & 6.8918\\
+0.00000100 & 12.4201 & -16.8361 & 5.0031 & 6.7853\\
+0.00000010 & 12.4076 & -16.8191 & 4.9776 & 6.7481\\
+0.00000001 & 12.4019 & -16.8115 & 4.9671 & 6.7334\\
+\midrule
+Limit & 12.3971 & $-16.8050$ & 4.9588 & 6.7220\\ \bottomrule
+\end{tabular}
+\end{table}
+At the smallest fee the estimates for the lower and upper endpoints are $(7.435,17.369)$ in state 0 and $(-23.545,-10.078)$ in state 1. Changing the collocation tolerance from $10^{-6}$ to $10^{-8}$ changes each reported centre or width coefficient at this fee by less than $0.00002$. This measures convergence to the predicted coefficients. The finite computations do not determine a rigorous rate for the little-$o$ remainder. The observed excess of the centre coefficient over its limit in Table~\ref{tab:colloc} shrinks by factors $2.25$, $2.19$ and $2.19$ per decade of the fee (state~0), close to $10^{1/3}\approx2.15$, which would be consistent with a relative remainder of order $\lambda^{1/3}$.
+
+\section{Illustration: a calibrated NSE basket}\label{sec:nse}
+This section is separate from the numerical tests of Theorem~\ref{th:shift}. It applies the observable-state model to a calibrated basket in order to indicate the size of a regime effect. The calibrated parameters fall outside the theorem: the long-only constraint binds in the calm regime and the calibrated switching intensities are large.
+
+\subsection{Calibration (frozen 2014--2021)}\label{sec:basket}
+A two-state Gaussian hidden Markov model was fitted to daily log returns of the 12-name equal-weight basket (\texttt{HDFCBANK, ICICIBANK, PNB, TCS, INFY, RELIANCE, ITC, HINDUNILVR, SUNPHARMA, MARUTI, LT, BHEL}), $1{,}971$ training days (\texttt{training\_model.json}). Regime means $m_i$ and covariances $\Sigma_i$ are converted to the basket by $\mu_i=252\,\overline{(m_i+\tfrac12\mathrm{diag}\,\Sigma_i)}$ (average over the 12 names, converting log drifts to arithmetic diffusion drifts) and $\sigma_i^2=252\,\mathbf 1^\top\Sigma_i\mathbf 1/12^2$, i.e.\ an equal-weight basket rebalanced internally at no cost (idealised). The daily transition matrix gives $Q=252\,\mathrm{logm}(P)$. Other inputs, assumed and not estimated: $r=4\%$, $\gamma=5$, $b=s=0.001$, and the long-only, unlevered constraint.
+
+\begin{table}[ht]
+\centering\small
+\caption{Calibrated regimes. Basket quantities from \texttt{training\_model.json}; per-name statistics computed from the same covariances.}\label{tab:calib}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & calm (0) & crisis (1)\\
+\midrule
+Stationary share of days (daily chain) & 0.824 & 0.176\\
+Mean sojourn in the daily chain (days) & 9.4 & 2.0\\
+Generator $Q$ (per year): rate of leaving & 41.5 & 194.0\\
+Average single-stock volatility & 24.1\% & 51.7\%\\
+Average pairwise correlation & 0.252 & 0.330\\
+Leading eigenvalue share of trace & 0.372 & 0.414\\
+Basket arithmetic drift $\mu_i$ & 14.11\% & 27.86\%\\
+Basket volatility $\sigma_i$ & 13.72\% & 32.21\%\\
+Merton target $(\mu_i-r)/(\gamma\sigma_i^2)$ & 1.075 (clipped to 1) & 0.460\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Result}
+At $n=2000$ (and $n=1000$, identical) the coupled QVI gives the calm band $[0.724,\,1.000]$ (upper edge is the unlevered constraint) and the crisis band $[0.456,\,0.760]$, with $\beta=0.08647$ against a frictionless coupled benchmark $0.09420$ (loss $77$ basis points per year at $0.1\%$ costs). The crisis band lies above the crisis-alone Merton target $0.46$: its lower edge sits at the target and the centre is $0.608$.
+
+\subsection{Calibration versus coupling}
+To separate what comes from the regime parameters from what comes from switching, the computation solved (additional runs, \texttt{extra\_coupling\_runs.py}, supplied solver unchanged) each regime alone with $Q=0$ at the same fee (the standalone comparators) and the coupled problem with $Q$ multiplied by $c$. Table~\ref{tab:coupling} shows that at the calibrated intensities the coupled bands are far wider than the standalone ones (crisis band width $0.304$ against $0.053$; the calm regime goes from a singleton at full investment to a band of width $0.276$), that the effect is already visible at $c=0.1$, and that the endpoints change by at most $0.002$ when $c$ increases from $1$ to $2$. This is evidence that at these intensities the cube-root width formula, evaluated at regime-wise parameters, is not informative; the binding long-only constraint places this calibration outside Theorem~\ref{th:shift}. The comparison is confined to the multipliers $c=0,0.1,1,2$: an attempted solve at $c=10$ failed (singular policy evaluation with overflow in the exponentials; log in \texttt{c10\_attempt\_log.txt}), so no result at larger intensities, and nothing about a fast-switching limit, is claimed.
+
+\begin{table}[ht]
+\centering\small
+\caption{Effect of switching intensity, $\gamma=5$, $r=4\%$, $b=s=0.001$, $n=2000$. The first row ($c=0$) solves each regime alone at the same fee (growth rates $0.09407$ calm, $0.09467$ crisis, not comparable with coupled values). Sources: \texttt{extra\_coupling\_results.csv}, \texttt{basket\_cash\_results.csv} for $c=1$.}\label{tab:coupling}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\beta$ & calm band & crisis band\\
+\midrule
+0 & -- & [1.0000, 1.0000] & [0.4335, 0.4860]\\
+0.1 & 0.0907659 & [0.9855, 1.0000] & [0.4470, 0.5475]\\
+1 & 0.086469 & [0.7240, 1.0000] & [0.4560, 0.7600]\\
+2 & 0.0864619 & [0.7220, 1.0000] & [0.4570, 0.7620]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tax proxy}
+A crude proportional proxy sets $s=0.001+\tau g$ with tax rate $\tau\in\{0.125,0.20\}$ and an assumed gain per rupee of proceeds $g\in[0.01,0.10]$; no lots, no holding periods, no deferral value. Over this range the crisis upper edge moves from $0.765$ to $0.792$ and $\beta$ falls by at most $1.7\times10^{-4}$ per year relative to the untaxed case on the same grid ($0.086469$ at $n=1000$; the largest and smallest entries of Table~\ref{tab:tax} differ by $1.5\times10^{-4}$). Because $b\ne s$ here, the reported weights are quoted at the reference price $S$; for the largest case ($s=0.021$, $k=0.99$) the crisis band $[0.456,0.792]$ corresponds to $[0.4535,0.7903]$ at the symmetric quote (Appendix~\ref{app:requote}), so about $0.002$ (lower edge $0.0025$, upper edge $0.0017$) of the shift is the coordinate change and the rest is the larger spread. This is a sensitivity exercise, not a model of Indian capital-gains taxation; \cite{CCD} is the relevant modelling benchmark.
+
+\begin{table}[ht]
+\centering\small
+\caption{Tax-proxy sensitivity, $n=1000$. Source: \texttt{basket\_cash\_results.csv}, cases \texttt{tax\_proxy\_*}.}\label{tab:tax}
+\begin{tabular}{@{}rrrccc@{}}
+\toprule
+$g$ & $\tau$ & $s$ & calm band & crisis band & $\beta$\\
+\midrule
+0.01 & 0.125 & 0.00225 & [0.7200, 1.0000] & [0.4560, 0.7650] & 0.0864512\\
+0.01 & 0.2 & 0.003 & [0.7170, 1.0000] & [0.4560, 0.7670] & 0.086442\\
+0.025 & 0.125 & 0.004125 & [0.7150, 1.0000] & [0.4560, 0.7700] & 0.0864296\\
+0.025 & 0.2 & 0.006 & [0.7110, 1.0000] & [0.4560, 0.7740] & 0.0864112\\
+0.05 & 0.125 & 0.00725 & [0.7090, 1.0000] & [0.4560, 0.7760] & 0.0863999\\
+0.05 & 0.2 & 0.011 & [0.7040, 1.0000] & [0.4560, 0.7820] & 0.0863697\\
+0.075 & 0.125 & 0.010375 & [0.7050, 1.0000] & [0.4560, 0.7810] & 0.0863745\\
+0.075 & 0.2 & 0.016 & [0.6990, 1.0000] & [0.4560, 0.7880] & 0.0863347\\
+0.1 & 0.125 & 0.0135 & [0.7020, 1.0000] & [0.4560, 0.7850] & 0.0863516\\
+0.1 & 0.2 & 0.021 & [0.6950, 1.0000] & [0.4560, 0.7920] & 0.0863034\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the illustration cannot be read as an empirical finding}\label{sec:limits}
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{The crisis drift is imprecisely estimated.} With about $0.176\times1971\approx347$ crisis-state days, the standard error of an annualised drift for a state with $\sigma_1=32.2\%$ is roughly $0.322/\sqrt{347/252}\approx27\%$ (an approximation using stationary state shares rather than posterior counts), essentially equal to the estimate $27.9\%$, so the data cannot distinguish a strongly positive from a near-zero crisis drift (an imprecision statement; this does not establish formal non-identification of the model). The calm drift has a standard error near $5\%$. Moving the crisis drift by one standard error moves the crisis Merton target from $-0.07$ to $0.99$. The regime-dependence of the bands in Table~\ref{tab:coupling} is therefore driven by an input that the training data pin down only imprecisely.
+\item \textbf{States are short-lived clusters, and are not observable in real time.} Mean sojourn in the daily chain is $9.4$ and $2.0$ days (the generator $252\,\mathrm{logm}(P)$ has a crisis exit rate of $194.0$ per year, i.e.\ a mean sojourn of $252/194.0\approx1.3$ trading days). The solver treats $X_t$ as observed; the filtered state is not. A hidden-state version is a partial-information problem not solved here (Open problem~\ref{op:hidden}).
+\item \textbf{The one-step predictive crisis probability is bounded by the transition matrix.} For any two-state chain, $\Pr(X_{t+1}=\text{crisis}\mid\mathcal F_t)\le\max_iP_{i,\text{crisis}}=0.4997<\tfrac12$, whatever the data. The statement that the training model never predicts crisis above $50\%$ one step ahead therefore carries no information about the data; the supplied predictions (\texttt{regime\_predictions.csv}, 2022--2025, $988$ days) have maximum $0.49974456823920643$, equal to $P_{\text{crisis,crisis}}$ to all digits, so the filtered posterior reached $1$ on some day and the argmax predictive label is \emph{never} ``crisis''. The packet also states that the filtered posterior shows a 30-day run in 2020; the supplied files do not cover 2020 and this could not be checked.
+\item \textbf{In-sample calibration, assumed $r$, $\gamma$ and costs; idealised basket.} Internal rebalancing of the basket is free; the long-only constraint binds in the calm regime.
+\item \textbf{Survivorship and data.} The 12 names were chosen as 2014 NIFTY~50 members that still have vendor price histories; PNB and BHEL later left the index but remain listed, whereas delisted or merged names are absent by construction. The design therefore reduces but does not eliminate survivorship and selection bias. Identical dates across the vendor histories (manifest: zero missing union dates) do not establish that corporate actions are complete or consistent; for example the HDFC Ltd--HDFC Bank merger falls inside the 2022--2025 window and its treatment in the series was not checked.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+\begin{openproblem}[global uniqueness and larger fees]\label{op:unique} Determine uniqueness of stationary correctors outside the local branch and characterize optimal bands when fees are large enough for the intervals to overlap.\end{openproblem}
+\begin{openproblem}[convergence]\label{op:conv} Convergence of the scheme and of the policy iteration, with a rate. The grid tests above do not establish one.\end{openproblem}
+\begin{openproblem}[scope and remainder]\label{op:scope} Obtain a uniform remainder for the boundary correction, or an alternative expansion when the target separation or the switching intensity scales with the fee. The binding upper constraint in the NSE example falls outside the interior-target theorem.\end{openproblem}
+\begin{openproblem}[regime-dependent midpoints]\label{op:mid} Bands and growth when $b_i-s_i$ varies with the regime, so that the mid-quote jumps at switches.\end{openproblem}
+\begin{openproblem}[hidden regimes]\label{op:hidden} The partial-information version with a filtered state, including the effect of estimation error in the regime drifts.\end{openproblem}
+\begin{openproblem}[taxes and several assets]\label{op:tax} Tax lots with FIFO basis and holding periods; a genuine multi-asset basket with internal rebalancing costs; any general correlation threshold, freeze result or predictive-performance claim. None is established here.\end{openproblem}
+
+\section{Conclusion}
+For fixed, distinct interior targets and sufficiently small symmetric fees, the first switching correction to a regime's no-trade band, measured against the same regime operating alone at identical costs, is determined by the frictionless value tilt, the direction of the next target, and the current reward curvature. The predicted width increase is two fifths of the absolute centre displacement. A localization estimate supplies the band scale required in the derivation. The independent numerical experiments support the coefficients for two fixed interior targets. The calibrated basket has a different economic role: it illustrates the size of a regime effect when a long-only constraint binds and the state is assumed observable.
+
+\appendix
+\section{Changes of reference price}\label{app:requote}
+The comparisons in the body measure every weight at one reference price $S$. This appendix records how weights and bands change when the same market is quoted at a different reference price. The results are used in Section~\ref{sec:nse} (tax proxy) and in the consistency tests below; Theorem~\ref{th:shift} does not depend on them.
+
+\begin{proposition}[execution identity and re-quotation]\label{prop:requote}
+Let $b\ge0$, $0\le s<1$ be constants and set
+\[
+k=1+\tfrac{b-s}{2},\qquad \eta=\frac{b+s}{2k}.
+\]
+Then $k>0$, $0\le \eta<1$, $k(1+\eta)=1+b$ and $k(1-\eta)=1-s$, and $k$ is the only constant for which the quotes $(1\pm \eta)kS$ equal $(1+b)S$ and $(1-s)S$. Put $S'=kS$. Then the map $(L,M)\mapsto(L,M)$ is a bijection from the admissible strategies of the market with bid/ask $((1-s)S,(1+b)S)$ onto those of the market with bid/ask $((1-\eta)S',(1+\eta)S')$; it preserves $(B,H)$, admissibility, $\Xi$, and therefore the objective \eqref{eq:obj}. The price $S'$ has the same relative dynamics $dS'/S'=dS/S$.
+\end{proposition}
+\begin{proof}
+$s<1$ gives $k>\tfrac12$. $k\eta=\tfrac{b+s}2$, so $k+k\eta=1+\tfrac{b-s}2+\tfrac{b+s}2=1+b$ and $k-k\eta=1-s$. Adding the two identities forces $2k=2+b-s$ and subtracting forces $2k\eta=b+s$. Also $\eta<1\iff b+s<2+b-s\iff s<1$. For any $(L,M)$ the cash equation of the primed market has coefficients $(1+\eta)S'=(1+b)S$ and $(1-\eta)S'=(1-s)S$, so the solutions $B$ coincide pathwise; $H$ is the same by definition, so constraints $B,H\ge0$ coincide, and $\Xi=B+(1-\eta)S'H=B+(1-s)SH$. Since $S'$ is a constant multiple of $S$ it generates the same filtration and the same chain $X$.
+\end{proof}
+
+With $W'=B+kHS=W\,\Delta(x)$, $\Delta(x)=1+(k-1)x$, the weight in the primed quote is
+\begin{equation}\label{eq:map}
+y=\frac{kx}{\Delta(x)},\qquad x=\frac{y}{k-(k-1)y},
+\end{equation}
+an increasing bijection of $[0,1]$ ($y'(x)=k/\Delta^2>0$, $y(0)=0$, $y(1)=1$).
+
+\begin{corollary}[apparent asymmetry]\label{cor:asym}
+If a policy has symmetric-quote band $[y_-,y_+]$, the same policy reported at weight $x=HS/W$ has band $[x(y_-),x(y_+)]$ with
+\[
+\begin{gathered}x-y=-\,\frac{(k-1)\,y(1-y)}{k-(k-1)y}\;=\;-(k-1)\,y(1-y)+O\big((k-1)^2\big),\\
+\frac{dx}{dy}=\frac{k}{(k-(k-1)y)^2}=1+(k-1)(2y-1)+O\big((k-1)^2\big),\end{gathered}
+\]
+where $k-1=(b-s)/2$. At first order the apparent displacement of a band is $(s-b)/2$ times $y(1-y)$: it is largest where the band sits near $y=\tfrac12$, vanishes at $y=0,1$, and does not change band width at $y=\tfrac12$. In particular, if two regimes have bands at different locations, their apparent displacements differ by the factor $y(1-y)$ even when the fees are identical across regimes.
+\end{corollary}
+
+\begin{proposition}[value function, constraints, QVI]\label{prop:qvi}
+Fees constant across regimes. Let $\psi_i\in C^2[0,1]$, $i\in\mathcal K$, and define $\phi_i$ by $\phi_i(y(x))=\psi_i(x)-\log \Delta(x)$. Write $g_i(W,x)=W^{\theta}e^{\theta\psi_i(x)}/\theta$ and $g'_i(W',y)=W'^{\theta}e^{\theta\phi_i(y)}/\theta$. Then $g'_i(W\Delta,y(x))=g_i(W,x)$, and:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item (gradient constraints) with $b/(1+bx)-\psi_i'(x)$ and $\psi_i'(x)+s/(1-sx)$ the slacks of the buy and sell constraints,
+\[
+\frac{\eta}{1+\eta y}-\phi_i'(y)=\frac{\Delta^2}{k}\Big(\frac{b}{1+bx}-\psi_i'(x)\Big),\qquad
+\phi_i'(y)+\frac{\eta}{1-\eta y}=\frac{\Delta^2}{k}\Big(\psi_i'(x)+\frac{s}{1-sx}\Big);
+\]
+\item (switching) $\phi_j(y(x))-\phi_i(y(x))=\psi_j(x)-\psi_i(x)$, so the coupling term is unchanged at a fixed physical portfolio;
+\item (continuation) the operator $N_i[\psi]=F_i[\psi]+C_i[\psi]$ of Section~\ref{sec:reduced} satisfies $N_i[\phi](y(x))=N_i[\psi](x)$ for every $C^2$ function $\psi$.
+\end{enumerate}
+Consequently $(\psi,\beta)$ is a classical solution of the QVI with fees $(b,s)$ if and only if $(\phi,\beta)$ is a classical solution of the QVI with fees $(\eta,\eta)$, with the same growth rate $\beta$ and inaction boundaries related by \eqref{eq:map}.
+\end{proposition}
+\begin{proof}
+Equality of $g,g'$: $W'^\theta e^{\theta\phi_i}=(W\Delta)^\theta e^{\theta\psi_i}\Delta^{-\theta}=W^\theta e^{\theta\psi_i}$.
+(a) By the chain rule $\phi'(y)=\phi_x/y_x=(\Delta^2\psi_x-(k-1)\Delta)/k$. Using $\Delta+k\eta x=1+bx$, $\Delta-k\eta x=1-sx$ (from $k\eta=\tfrac{b+s}2$) and $\eta/(1\pm \eta y)=\eta\Delta/(\Delta\pm k\eta x)$ one finds $\eta/(1+\eta y)=\eta\Delta/(1+bx)$ and the identities $(k-1)(1+bx)+k\eta=b\Delta$, $(k-1)(1-sx)-k\eta=-s\Delta$. Then
+\[
+\frac \eta{1+\eta y}-\phi'=\frac \Delta k\Big(\frac{k\eta}{1+bx}+k-1\Big)-\frac{\Delta^2}k\psi_x=\frac{\Delta^2}{k}\Big(\frac b{1+bx}-\psi_x\Big),
+\]
+and the sell identity is the same computation with $-s\Delta$.
+(b) $\log \Delta$ does not depend on the regime and $y(x)$ does not depend on the regime.
+(c) The drift of $g_i(W_t,x_t,X_t)$ along a no-trade interval (shares constant, cash growing at $r$) equals $W^\theta e^{\theta\psi_i(x)}N_i[\psi](x)$ by the It\^o computation of Section~\ref{sec:reduced}. The same computation in primed variables, which uses only $dS'/S'=dS/S$, gives $W'^\theta e^{\theta\phi_i(y)}N_i[\phi](y)$ for $g'$. The two functions are the same function of $(B,H,S,i)$, hence have the same drift, and the prefactors are equal, so $N_i[\phi](y(x))=N_i[\psi](x)$. As an independent check (it differentiates by the chain rule rather than arguing pathwise), \texttt{check\_invariance\_symbolic.py} verifies (a), (b) and (c), the intermediate identities above and the sign of the time factor of Section~\ref{sec:reduced} with computer algebra (sympy 1.14.0) for generic functions $\psi_i,\psi_j$; every difference simplifies to $0$ (output in \texttt{check\_invariance\_symbolic\_output.txt}).
+\end{proof}
+Proposition~\ref{prop:qvi} is an identity between equations. Theorem~\ref{th:verify} supplies the separate verification argument for a classical band solution.
+
+\begin{proposition}[regime-dependent fees]\label{prop:regfee}
+Let fees be $(b_i,s_i)_{i\in\mathcal K}$ with $b_i\ge0$, $0\le s_i<1$. There exist a constant $k>0$ and $\eta_i\in[0,1)$ with $k(1+\eta_i)=1+b_i$ and $k(1-\eta_i)=1-s_i$ for all $i$ if and only if $b_i-s_i$ does not depend on $i$; then $k=1+\tfrac{b_i-s_i}2$ and $\eta_i=\tfrac{b_i+s_i}{2k}$. A single constant $\eta$ serves all regimes additionally iff $b_i+s_i$ is constant.
+\end{proposition}
+\begin{proof}
+Adding the two equations for regime $i$ gives $k=1+(b_i-s_i)/2$ for each $i$; so a common $k$ exists iff the right side is regime independent. Subtracting gives $\eta_i=(b_i+s_i)/(2k)$. The last statement is immediate.
+\end{proof}
+\begin{remark}[example and scope]
+$(b,s)=(0.012,0.008)$ and $(0.022,0.018)$ both give $k=1.002$, with $\eta=0.00998$ and $0.01996$ respectively. If the differences $b_i-s_i$ are not equal, the same bid and ask processes can still be written as symmetric spreads around regime-dependent mid-quotes $k_{X_t}S_t$, but that mid-quote jumps by the factor $k_j/k_i$ at every switch $i\to j$ and the weight at the mid-quote jumps with it even though physical holdings do not; the resulting QVI has weight-shifting coupling terms that are not covered by the solver used here. The paper makes no claim about the growth rate or band shape in that case (Open problem~\ref{op:mid}).
+\end{remark}
+\begin{remark}[reversed fees; lots]
+Swapping $b$ and $s$ at fixed $b+s$ changes the symmetric spread from $\eta=(b+s)/(2+b-s)$ to $(b+s)/(2-b+s)$, a second-order difference of about $(b^2-s^2)/2$; the identity compares each asymmetric market with \emph{its own} symmetric representation and does not assert equal growth across reversed fees. Capital-gains taxation with FIFO basis or holding periods adds state (lots) that a constant re-quotation cannot remove; see \cite{CCD} for a model with tax basis and regime switching.
+\end{remark}
+
+\subsection{Numerical tests of the re-quotation identities}
+\label{sec:requote-num}
+\paragraph{Coordinate invariance across independent grids.}
+For each fee pair and each number of states (one state: $\mu=0.08$, $\sigma^2=0.04$; two states: $\mu=(0.08,0.10)$, $\sigma^2=(0.04,0.12)$, $Q=\left(\begin{smallmatrix}-1&1\\4&-4\end{smallmatrix}\right)$; $r=0.04$, $\gamma=2$), the asymmetric market is solved on a uniform grid in $x$, the symmetric market with $\eta=(b+s)/(2k)$ on a separate uniform grid in $y$, and the $x$-boundaries are mapped by \eqref{eq:map} and compared. Table~\ref{tab:requote} shows boundary discrepancies at or below one grid cell in every row (the last-but-one column is the discrepancy in units of $1/n$) and growth-rate discrepancies below $2.4\times10^{-10}$ in the single-state and below $1.3\times10^{-9}$ in the two-state cases. These finite tests are consistent with Proposition~\ref{prop:qvi}; the non-monotone single-state boundary column and the absence of a clean rate mean they say nothing about convergence order.
+
+\begin{table}[ht]
+\centering\small
+\caption{Invariance check. The dedicated solver output is not archived with this source.}\label{tab:requote}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+states & $b$ & $s$ & $k$ & $\eta$ & $n$ & boundary err. & err.$\times n$ & growth err.\\
+\midrule
+1 & 0.002 & 0.018 & 0.992 & 0.0100806 & 2000 & 4.33937e-05 & 0.0867874 & 9.50306e-11\\
+1 & 0.002 & 0.018 & 0.992 & 0.0100806 & 8000 & 8.40413e-05 & 0.67233 & 4.20378e-11\\
+1 & 0.002 & 0.018 & 0.992 & 0.0100806 & 16000 & 2.15413e-05 & 0.344661 & 6.0549e-12\\
+1 & 0.018 & 0.002 & 1.008 & 0.00992063 & 2000 & 5.83582e-05 & 0.116716 & 2.38289e-10\\
+1 & 0.018 & 0.002 & 1.008 & 0.00992063 & 8000 & 6.66418e-05 & 0.533135 & 1.2359e-10\\
+1 & 0.018 & 0.002 & 1.008 & 0.00992063 & 16000 & 5.60163e-05 & 0.896262 & 1.25736e-11\\
+2 & 0.002 & 0.018 & 0.992 & 0.0100806 & 2000 & 0.000285656 & 0.571313 & 1.20903e-09\\
+2 & 0.002 & 0.018 & 0.992 & 0.0100806 & 8000 & 0.000120026 & 0.960208 & 2.69298e-11\\
+2 & 0.002 & 0.018 & 0.992 & 0.0100806 & 16000 & 5.74855e-05 & 0.919768 & 3.27545e-11\\
+2 & 0.018 & 0.002 & 1.008 & 0.00992063 & 2000 & 0.000385904 & 0.771808 & 4.9597e-10\\
+2 & 0.018 & 0.002 & 1.008 & 0.00992063 & 8000 & 0.000107162 & 0.857293 & 1.05083e-11\\
+2 & 0.018 & 0.002 & 1.008 & 0.00992063 & 16000 & 4.46617e-05 & 0.714587 & 2.80644e-11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Asymmetry of the fees at fixed total.}
+Table~\ref{tab:fixedtotal} fixes $b+s$ and moves cost between the two sides (case \texttt{fixed\_total}, $n=16{,}000$, single regime, $\pi^*=\tfrac12$). The half-width changes by at most $0.22\%$ relative to the symmetric case of the same total, and the $x$-band centre moves by $\pm(s-b)/8$ to within $1.1$ cells (the largest deviation is at $b=0.0144$), the first-order prediction of Corollary~\ref{cor:asym} at $y=\tfrac12$; the deviations from the exact map \eqref{eq:map} are at most $0.5$ cell, the first-order formula omitting $O((k-1)^2)$ terms. After mapping the bands through \eqref{eq:map}, the $y$-centres lie between $0.500007$ and $0.500030$. All eight are above $\tfrac12$, but by $0.1$--$0.5$ of a cell ($h=6.25\times10^{-5}$), so these residual centre shifts are below the grid resolution and are treated as unresolved: the numbers are consistent with a band symmetric in the symmetric quote and do not show that any residual is zero or non-zero. To within one cell, the observed asymmetry at this target is accounted for by the reporting price. As a further consistency check, the mapped half-width at $(b,s)=(0.0016,0.0144)$ is $0.073220$, against $0.073063$ for $b=s=0.008$; their ratio $1.0021$ matches $(\eta/0.008)^{1/3}=1.0021$ with $\eta=0.008052$. Reversing the fees at total $0.016$ changes the growth rate by $1.7\times10^{-6}$, of the order expected from the second-order difference in $\eta$. These are consistency checks, not tests of a theorem.
+
+\begin{table}[ht]
+\centering\small
+\caption{Fixed $b+s$, $n=16{,}000$, $\pi^*=\tfrac12$. Observed $x$-centre shift vs.\ $(s-b)/8$; centre and half-width after mapping to the symmetric quote (every $y$-centre offset from $\tfrac12$ is below one cell $h=6.25\times10^{-5}$, hence unresolved). Source: \texttt{basket\_cash\_results.csv}, case \texttt{fixed\_total}; mapping computed from the table rows.}\label{tab:fixedtotal}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & $s$ & $k-1$ & $x$-centre $-\tfrac12$ & $(s-b)/8$ & $y$-centre & $y$ half-width\\
+\midrule
+0.0016 & 0.0144 & -0.0064 & 0.00159375 & 0.0016 & 0.500023 & 0.0732195\\
+0.0144 & 0.0016 & 0.0064 & -0.00153125 & -0.0016 & 0.50003 & 0.0729069\\
+0.0008 & 0.0072 & -0.0032 & 0.0008125 & 0.0008 & 0.500022 & 0.0577502\\
+0.0072 & 0.0008 & 0.0032 & -0.00078125 & -0.0008 & 0.500007 & 0.0576564\\
+0.0004 & 0.0036 & -0.0016 & 0.00040625 & 0.0004 & 0.500009 & 0.0456563\\
+0.0036 & 0.0004 & 0.0016 & -0.000375 & -0.0004 & 0.500021 & 0.045625\\
+0.0002 & 0.0018 & -0.0008 & 0.00021875 & 0.0002 & 0.50002 & 0.0361563\\
+0.0018 & 0.0002 & 0.0008 & -0.0001875 & -0.0002 & 0.500011 & 0.036125\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Descriptive two-stock backtest (separate from the basket/cash policy)}\label{app:bt}
+This appendix is a descriptive example and does not validate the basket/cash policy. Data: HDFCBANK and TCS simple returns, 2022-01-03 to 2025-12-31 ($988$ days), vendor-adjusted, flat transfer cost $0.001$ per unit transferred (no asymmetric STT/stamp-duty or tax). Strategies (\texttt{historical\_test.py}): buy-and-hold from 50/50; daily rebalancing to 50/50; and a band strategy that rebalances to the nearest edge of $0.5\pm0.0455$, the half-width from the symmetric benchmark in \texttt{symmetric\_band\_benchmark.py} at cost $0.001$ (cube-root value $0.0454$). The band width does not use the 2022--2025 data. The strategies do not use the regime labels.
+
+\begin{table}[ht]
+\centering\small
+\caption{Descriptive results from \texttt{results.csv}: one path, no standard errors, no inference.}\label{tab:bt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+strategy & days & net return & fees per unit initial wealth & turnover\\
+\midrule
+band & 988 & 0.187829 & 0.000145829 & 0.132154\\
+daily & 988 & 0.189798 & 0.00314322 & 2.90224\\
+hold & 988 & 0.179142 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+The differences in net return (at most about one percentage point over four years) are small relative to path noise for two stocks, and the band strategy ends slightly below daily rebalancing despite about $4.6\%$ of its fees and turnover; nothing here supports a claim of outperformance. The two assets are two stocks rebalanced against each other under a flat transfer cost, not a basket against cash under an observable regime, and the band is a single-regime symmetric benchmark: the backtest says nothing about the basket/cash policy or the calibrated regime bands of Section~\ref{sec:nse}. The regime labels (argmax of the one-step predictive probabilities) are degenerate for the reason in Section~\ref{sec:limits}.
+
+\section{Background: entropy decay in the symmetric two-stock case}\label{app:ent}
+Background only; this concerns the two-stock stochastic-portfolio-theory objective, not basket/cash CRRA. For two assets with relative variance $\sigma_{\rm rel}^2$, the excess growth is $\gamma^*(\pi)=\tfrac12\sigma_{\rm rel}^2\pi(1-\pi)$ and $\pi=1/(1+e^{-Z})$ with $Z=\log(S_1/S_2)$. If log drifts are equal, $Z=\sigma_{\rm rel}\widetilde W$ is a driftless Brownian motion and $\pi$ is a logistic transform of it. Then, from $\pi(1-\pi)=\tfrac14\operatorname{sech}^2(Z/2)$ and $\int\operatorname{sech}^2(z/2)\,dz=4$,
+\[
+\E[\gamma^*(\pi_t)]=\tfrac{\sigma_{\rm rel}^2}{8}\E\big[\operatorname{sech}^2(Z_t/2)\big]\ \sim\ \frac{\sigma_{\rm rel}}{2\sqrt{2\pi t}}\quad(t\to\infty),
+\]
+by dominated convergence; the decay is $t^{-1/2}$, not exponential, and the boundaries $\{0,1\}$ are unattainable rather than absorbing. At $t=0$ with $\pi_0=\tfrac12$ the It\^o computation gives $\frac d{dt}\E[\gamma^*(\pi_t)]=-\sigma_{\rm rel}^4/32$. The case of unequal log drifts is not treated here. For background on stochastic portfolio theory see \cite{Fernholz}.
+
+\section{Provenance of reported numbers}\label{app:prov}
+\begin{center}\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Item & Source file(s) available in this archive\\
+\midrule
+Table~\ref{tab:requote} & Dedicated re-quotation solver and output are not archived.\\
+Tables~\ref{tab:cube}, \ref{tab:fixedtotal}, \ref{tab:tax}; Section~\ref{sec:nse} bands & \texttt{basket\_cash\_results.csv}; \texttt{run\_basket\_cash.py}; \texttt{basket\_cash\_hjb.py}.\\
+Table~\ref{tab:calib} & \texttt{training\_model.json}; \texttt{run\_basket\_cash.py}.\\
+Table~\ref{tab:coupling} (rows $c\ne1$ and single-regime row) & Dedicated run script and result file are not archived.\\
+Proposition~\ref{prop:qvi} symbolic check & \texttt{Paper/audit/check\_invariance\_symbolic.py}; output in the same directory.\\
+Recomputation of derived table entries & Verification script and its input result files are not archived.\\
+$c=10$ attempt & \texttt{Paper/audit/c10\_attempt\_log.txt}.\\
+Basket/cash solver & \texttt{basket\_cash\_hjb.py}; \texttt{hjb\_solver.py}; \texttt{run\_basket\_cash.py}.\\
+Appendix~\ref{app:bt} & Historical and benchmark scripts; aggregate result CSVs; data manifest.\\
+Paired switching experiments (Table~\ref{tab:paired}) & Paired-grid solver and result file are not archived.\\
+Collocation comparison (Table~\ref{tab:colloc}) & Collocation solver and result file are not archived.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The local working folder contains Yahoo Finance response caches under \texttt{Data/raw}; those responses and the year-wise price observations are excluded from the public source archive by the repository ignore rules. A previous local rerun of \texttt{historical\_test.py} was reported to reproduce \texttt{results.csv} and \texttt{regime\_predictions.csv} from cached responses; this run was not repeated from the public archive and does not audit the data for corporate-action completeness. The supplied \texttt{hjb\_solver.py} was not used for the separate two-stock historical illustration.
+
+The numerical tables report the values used in this draft. The paired-grid, re-quotation, extra-coupling, collocation, and full exhibit-audit source files are not archived here, so those results cannot be independently regenerated from this repository. The collocation residual values are sampled numerical diagnostics and do not replace the analytical inequality proof in Section~\ref{sec:branch}.
+\begin{thebibliography}{99}\small
+\bibitem{GGMS} S.~Gerhold, P.~Guasoni, J.~Muhle-Karbe, W.~Schachermayer, Transaction costs, trading volume, and the liquidity premium, \emph{Finance and Stochastics} 18(1) (2014), 1--37. \href{https://doi.org/10.1007/s00780-013-0210-y}{DOI: 10.1007/s00780-013-0210-y}.
+\bibitem{CCD} J.~Cai, X.~Chen, M.~Dai, Portfolio selection with capital gains tax, recursive utility, and regime switching, \emph{Management Science} 64(5) (2018), 2308--2324. \href{https://doi.org/10.1287/mnsc.2016.2650}{DOI: 10.1287/mnsc.2016.2650}.
+\bibitem{RLiu} R.~Liu, Optimal investment and consumption with proportional transaction costs in regime-switching model, \emph{Journal of Optimization Theory and Applications} 163(2) (2014), 614--641. \href{https://doi.org/10.1007/s10957-013-0445-y}{DOI: 10.1007/s10957-013-0445-y}.
+\bibitem{LL} H.~Liu, M.~Loewenstein, Optimal portfolio selection with transaction costs and finite horizons, \emph{Review of Financial Studies} 15(3) (2002), 805--835. \href{https://doi.org/10.1093/rfs/15.3.805}{DOI: 10.1093/rfs/15.3.805}.
+\bibitem{SS} S.~Shreve, H.~M.~Soner, Optimal investment and consumption with transaction costs, \emph{Annals of Applied Probability} 4(3) (1994), 609--692. \href{https://doi.org/10.1214/aoap/1177004966}{DOI: 10.1214/aoap/1177004966}.
+\bibitem{DN} M.~Davis, A.~Norman, Portfolio selection with transaction costs, \emph{Mathematics of Operations Research} 15(4) (1990), 676--713. \href{https://doi.org/10.1287/moor.15.4.676}{DOI: 10.1287/moor.15.4.676}.
+\bibitem{DL} B.~Dumas, E.~Luciano, An exact solution to a dynamic portfolio choice problem under transactions costs, \emph{Journal of Finance} 46(2) (1991), 577--595. \href{https://doi.org/10.1111/j.1540-6261.1991.tb02675.x}{DOI: 10.1111/j.1540-6261.1991.tb02675.x}.
+\bibitem{JS} K.~Jane\v{c}ek, S.~Shreve, Asymptotic analysis for optimal investment and consumption with transaction costs, \emph{Finance and Stochastics} 8(2) (2004), 181--206. \href{https://doi.org/10.1007/s00780-003-0113-4}{DOI: 10.1007/s00780-003-0113-4}.
+\bibitem{Fernholz} E.~R.~Fernholz, \emph{Stochastic Portfolio Theory}, Springer, 2002. \href{https://doi.org/10.1007/978-1-4757-3699-1}{DOI: 10.1007/978-1-4757-3699-1}.
+\bibitem{Jang} B.-G.~Jang, H.~K.~Koo, H.~Liu and M.~Loewenstein. Liquidity premia and transaction costs. \emph{Journal of Finance} 62(5) (2007), 2329--2366. \href{https://doi.org/10.1111/j.1540-6261.2007.01277.x}{DOI: 10.1111/j.1540-6261.2007.01277.x}.
+\bibitem{Crash} H.~Liu and M.~Loewenstein. Market crashes, correlated illiquidity, and portfolio choice. \emph{Management Science} 59(3) (2013), 715--732. \href{https://doi.org/10.1287/mnsc.1120.1561}{DOI: 10.1287/mnsc.1120.1561}.
+\bibitem{KLRS} L.~Kruk, J.~Lehoczky, K.~Ramanan and S.~Shreve. An explicit formula for the Skorokhod map on $[0,a]$. \emph{Annals of Probability} 35 (2007), 1740--1768. \href{https://arxiv.org/abs/0710.2977}{Author preprint}.
+\end{thebibliography}
+\end{document}
+

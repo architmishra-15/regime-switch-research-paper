@@ -1,0 +1,32 @@
+# Python caches and local environments
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+
+# Raw downloaded market data and provider response caches
+Data/*
+!Data/manifest.csv
+!Data/missing_dates.csv
+
+# Local AI drafting notes are not part of the public project
+*.md
+*.txt
+!README.md
+!requirements.txt
+
+# LaTeX build products
+Paper/build/
+Paper/build_revised/
+Paper/*.aux
+Paper/*.fdb_latexmk
+Paper/*.fls
+Paper/*.log
+Paper/*.out
+Paper/*.synctex.gz
+Paper/*.toc
+
+# Local secrets and logs
+.env
+*.log
