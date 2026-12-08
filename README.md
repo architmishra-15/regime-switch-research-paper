@@ -1,6 +1,7 @@
 # Regime-switching portfolio allocation
 
 This project contains the manuscript source and PDF, code for the NSE/HMM and basket/cash workflows, and saved numerical/backtest outputs.
+[Paper here](https://zenodo.org/records/24887173)
 
 ## Important scope and reproducibility status
 
@@ -97,5 +98,4 @@ The bibliography is embedded in `main.tex`; there are no separate BibTeX or figu
 
 ## Licensing
 
-The Zenodo paper record uses CC BY 4.0. That does not license the Python code or downloaded market data. No separate code license is included; add one only after choosing the terms for code reuse. Check data-provider terms before publishing downloaded observations.
-
+The Zenodo paper record uses CC BY 4.0. That does not license the Python code or downloaded market data. The code itself is licensed under Apache 2.0. Check data-provider terms before publishing downloaded observations.
